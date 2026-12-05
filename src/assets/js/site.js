@@ -121,22 +121,6 @@
     window.addEventListener('afterprint', () => activate(select.value));
   });
 
-  // ---- Google map loads only when asked (privacy + speed) ---------------
-  document.querySelectorAll('[data-map-embed]').forEach((box) => {
-    const btn = box.querySelector('[data-map-load]');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = box.dataset.src;
-      iframe.title = 'Map showing Perfetto Caffe on El Camino Real in Grover Beach';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.allowFullscreen = true;
-      box.replaceChildren(iframe);
-      iframe.focus();
-    });
-  });
-
   // ---- Guide reading levels (Quick / Everyday / Barista) ----------------
   const levels = document.querySelector('[data-levels]');
   const sw = document.querySelector('[data-level-switch]');

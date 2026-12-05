@@ -36,6 +36,10 @@ const descs = new Map();
 for (const [url, page] of Object.entries(pages)) {
   if (page.redirect) continue;
   const h = page.html;
+  if (url === '/' || url === '/visit/') {
+    if (!/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\?[^>]*loading="lazy"/.test(h)) problems.push(`${url}: missing native lazy Google map`);
+    if (!h.includes('View larger map in Google Maps')) problems.push(`${url}: missing persistent map fallback`);
+  }
   const canonical = h.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (canonical !== site.url + url) problems.push(`${url}: canonical mismatch ${canonical}`);
   const h1s = (h.match(/<h1[\s>]/g) || []).length;

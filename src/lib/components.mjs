@@ -142,13 +142,15 @@ export const visitBlock = (site, { headingLevel = 2, heading = 'Come by' } = {})
         </div>
         <p class="visit-alt"><a href="${esc(site.links.appleMaps)}" rel="noopener">Open in Apple Maps</a></p>
       </div>
-      <div class="map-embed" data-map-embed data-src="${esc(site.links.mapEmbed)}">
-        <button type="button" class="map-embed-btn" data-map-load>
-          <span class="map-embed-title">Show the map</span>
-          <span class="map-embed-sub">Loads Google Maps</span>
-        </button>
-        <noscript><a href="${esc(site.links.googleMaps)}">View Perfetto Caffe on Google Maps</a></noscript>
-      </div>
+      <figure class="location-map">
+        <div class="map-embed">
+          <iframe src="${esc(site.links.mapEmbed)}" title="Google Maps — Perfetto Caffe, 1750 El Camino Real, Suite B, Grover Beach" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <figcaption class="location-map-caption">
+          <a href="${esc(site.links.googleMaps)}" rel="noopener">View larger map in Google Maps</a>
+          <span>1750 El Camino Real, Suite B · Grover Beach</span>
+        </figcaption>
+      </figure>
     </div>
   </section>`;
 };
