@@ -1,0 +1,4 @@
+{
+  "_readme": "Add events to `upcoming`. Past dates drop off automatically at the next build. Each event also becomes schema.org Event data, which helps it show up in Google's event listings. Example: { \"date\": \"2027-03-14\", \"start\": \"10:00\", \"end\": \"13:00\", \"timeLabel\": \"10 AM to 1 PM\", \"title\": \"Spring art show: (artist name)\", \"description\": \"One line about the work.\", \"performer\": \"(artist name)\" }",
+  "upcoming": []
+}
