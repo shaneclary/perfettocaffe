@@ -31,7 +31,8 @@ function eventSchema(site, e) {
 
 export default function events(ctx) {
   const { site, events } = ctx;
-  const today = new Date().toISOString().slice(0, 10);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
   const upcoming = events.upcoming.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
   return {

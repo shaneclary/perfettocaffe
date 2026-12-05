@@ -110,7 +110,6 @@ export function layout(site, page, assets) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${esc(url)}">
@@ -134,7 +133,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots"
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lora-v3-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${assets.cssHash}">
 ${page.preloadImage ? html`<link rel="preload" as="image" href="${page.preloadImage.src}" imagesrcset="${page.preloadImage.srcset}" imagesizes="${page.preloadImage.sizes}" fetchpriority="high">` : ''}
@@ -193,7 +192,7 @@ ${page.body}
   </div>
   <div class="wrap footer-fine">
     <p>© ${new Date().getFullYear()} ${esc(site.legalName)}. Formerly 8575 Perfetto Caffe.</p>
-    <p>Display type is Bodoni Moda, a revival of the type Giambattista Bodoni cut in Parma, the same town behind our Crudo Sando.</p>
+    <p>${esc(site.promise)}</p>
   </div>
 </footer>
 <nav class="mobile-actions" aria-label="Quick actions">

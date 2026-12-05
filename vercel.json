@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node build.mjs",
+  "buildCommand": "npm run check && node --check dist/assets/js/site.js",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [

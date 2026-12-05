@@ -41,3 +41,24 @@ function matchesMenuItem({text,tags=[]}, query='', vegetarian=false) {
   const haystack=normalizeMenuText(text);
   return words.every(w=>haystack.includes(w)) && (!vegetarian || tags.includes('v'));
 }
+
+// Rank within each section. Whole-word and explicit synonym matches avoid "ham" matching unrelated words.
+function rankMenuItem({name='',description='',category='',tags=[]},query='',vegetarian=false) {
+  if (vegetarian && !tags.includes('v')) return -1;
+  const clean = s => normalizeMenuText(s).replace(/[^a-z0-9]+/g,' ').trim();
+  const q = clean(query);
+  if (!q) return 0;
+  const n = clean(name), d = clean(description), c = clean(category);
+  const words = s => s.split(' ');
+  const aliases = { sandwich:['sando','panini','panino'], sando:['sandwich'], panino:['panini'], panini:['panino'], coffee:['espresso','cappuccino','latte','mocha'] };
+  let score = 0;
+  for (const term of words(q)) {
+    if (words(n).includes(term)) score += 60;
+    else if (words(n).some(w => term.length >= 3 && w.startsWith(term))) score += 45;
+    else if (words(d).includes(term)) score += 40;
+    else if (words(c).includes(term)) score += 20;
+    else if ((aliases[term]||[]).some(a => words(n+' '+d+' '+c).includes(a))) score += 15;
+    else return -1;
+  }
+  return score + (n === q ? 100 : n.startsWith(q+' ') ? 80 : 0);
+}

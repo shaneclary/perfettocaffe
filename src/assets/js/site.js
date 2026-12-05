@@ -35,6 +35,8 @@
       nav.classList.toggle('is-open', open);
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    doc.classList.add('nav-ready');
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         set(false);
@@ -52,13 +54,16 @@
     const sections = [...document.querySelectorAll('.menu-section')];
     const filter = () => {
       let count=0;
+      const active = !!search.value.trim() || vegetarian.checked;
+      document.body.classList.toggle('menu-search-active', active);
       sections.forEach(section => {
         let visible=0;
-        section.querySelectorAll('.menu-item').forEach(item => {
-          const match=matchesMenuItem({text:item.textContent+' '+section.querySelector('h2').textContent,tags:(item.dataset.tags||'').split(' ')},search.value,vegetarian.checked);
-          item.hidden=!match;
-          if(match) visible++;
-        });
+        const list = section.querySelector('.menu-items');
+        const items = [...list.querySelectorAll('.menu-item')];
+        items.forEach((item, i) => { if (!item.hasAttribute('data-original-order')) item.dataset.originalOrder = String(i); });
+        const ranked = items.map(item => ({ item, score: rankMenuItem({name:item.dataset.name, description:item.dataset.description, category:section.querySelector('h2').textContent, tags:(item.dataset.tags||'').split(' ')}, search.value, vegetarian.checked) }));
+        ranked.sort((a,b) => b.score-a.score || Number(a.item.dataset.originalOrder)-Number(b.item.dataset.originalOrder));
+        ranked.forEach(({item,score}) => { item.hidden = score < 0; if (!item.hidden) visible++; list.append(item); });
         section.hidden=!visible;
         count+=visible;
       });
@@ -71,9 +76,9 @@
     // Reset before anchor navigation, so the target is never hidden by filters.
     document.addEventListener('click',e=>{
       const a=e.target.closest('a[href]'); if(!a)return;
-      const url=new URL(a.href,location.href);
+      const url=new URL(a.getAttribute('href'),location.href);
       if(url.origin!==location.origin || url.pathname!==location.pathname || !url.hash)return;
-      if(a.closest('.menu-nav,.menu-map')) clear();
+      if(a.closest('.menu-nav,.menu-subnav,.menu-map')) clear();
     });
     window.addEventListener('hashchange',()=>{
       let id; try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
@@ -86,50 +91,34 @@
     filter();
   }
 
-  // ---- Menu map: pins and list highlight each other ---------------------
-  document.querySelectorAll('.menu-map').forEach((section) => {
+  // Destination selection progressively enhances the complete HTML list.
+  document.querySelectorAll('.menu-map').forEach(section => {
     const pins = [...section.querySelectorAll('.pin')];
     const rows = [...section.querySelectorAll('.map-list > li')];
+    const picker = section.querySelector('.map-picker');
+    const select = picker?.querySelector('select');
+    if (!select || !rows.length) return;
     const activate = (place) => {
-      pins.forEach((p) => p.classList.toggle('is-active', p.dataset.place === place));
-      rows.forEach((r) => r.classList.toggle('is-active', r.dataset.place === place));
+      if (!rows.some(r => r.dataset.place === place)) return;
+      rows.forEach(r => { r.hidden = r.dataset.place !== place; r.classList.toggle('is-active', !r.hidden); });
+      pins.forEach(p => p.classList.toggle('is-active', p.dataset.place === place));
+      select.value = place;
     };
-    [...pins, ...rows].forEach((el) => {
-      el.addEventListener('mouseenter', () => activate(el.dataset.place));
-      el.addEventListener('focusin', () => activate(el.dataset.place));
-    });
-    section.addEventListener('mouseleave', () => activate(null));
-    pins.forEach((p) =>
-      p.addEventListener('click', (e) => {
-        const row = section.querySelector(p.getAttribute('href'));
-        if (!row) return;
-        e.preventDefault();
-        activate(p.dataset.place);
-        row.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        const link = row.querySelector('a');
-        if (link) link.focus({ preventScroll: true });
-      }),
-    );
-
-    // One orchestrated moment: pins drop in north to south the first time the map is seen.
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      const r = section.getBoundingClientRect();
-      if (r.top > window.innerHeight) {
-        section.classList.add('is-waiting');
-        pins.forEach((p, i) => (p.style.transitionDelay = `${i * 70}ms`));
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((en) => en.isIntersecting)) {
-              section.classList.remove('is-waiting');
-              io.disconnect();
-              setTimeout(() => pins.forEach((p) => (p.style.transitionDelay = '')), 1600);
-            }
-          },
-          { threshold: 0.25 },
-        );
-        io.observe(section.querySelector('.italy'));
-      }
-    }
+    const fromHash = () => rows.find(r => '#' + r.id === location.hash)?.dataset.place;
+    select.addEventListener('change', () => activate(select.value));
+    pins.forEach(pin => pin.addEventListener('click', e => {
+      e.preventDefault();
+      activate(pin.dataset.place);
+      // Move keyboard and touch users to the selected detail, without returning to the map.
+      const row = rows.find(r => r.dataset.place === pin.dataset.place);
+      row?.querySelector('a')?.focus();
+    }));
+    window.addEventListener('hashchange', () => { const place = fromHash(); if (place) activate(place); });
+    activate(fromHash() || rows[0].dataset.place);
+    picker.hidden = false;
+    section.classList.add('map-ready');
+    window.addEventListener('beforeprint', () => rows.forEach(r => r.hidden = false));
+    window.addEventListener('afterprint', () => activate(select.value));
   });
 
   // ---- Google map loads only when asked (privacy + speed) ---------------

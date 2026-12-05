@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const site = JSON.parse(await readFile(join(dist, '../src/data/site.json'), 'utf8'));
+if (process.env.SITE_URL) site.url = process.env.SITE_URL.replace(/\/$/, '');
 const files = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html'));
 const problems = [];
 const pages = {};
@@ -35,6 +36,8 @@ const descs = new Map();
 for (const [url, page] of Object.entries(pages)) {
   if (page.redirect) continue;
   const h = page.html;
+  const canonical = h.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== site.url + url) problems.push(`${url}: canonical mismatch ${canonical}`);
   const h1s = (h.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problems.push(`${url}: ${h1s} <h1> elements`);
   const title = h.match(/<title>([^<]*)<\/title>/)?.[1];

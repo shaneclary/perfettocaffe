@@ -89,12 +89,11 @@ await write('/order/', redirect(site.links.orderPickup, 'Order for pickup'));
 await write('/review/', redirect(site.links.googleReview, 'Leave a Google review'));
 
 // ---- Crawlers and AI assistants ------------------------------------------
-const today = new Date().toISOString().slice(0, 10);
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${site.url}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${pages.map((p) => `  <url><loc>${site.url}${p.path}</loc></url>`).join('\n')}
 </urlset>
 `,
 );

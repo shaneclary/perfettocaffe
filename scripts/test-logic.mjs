@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const code = readFileSync(new URL('../src/assets/js/logic.js', import.meta.url), 'utf8');
-const { computeOpenStatus, matchesMenuItem } = vm.runInNewContext(`${code}\n({ computeOpenStatus, matchesMenuItem })`, { Intl, Date, Map, Object, String });
+const { computeOpenStatus, matchesMenuItem, rankMenuItem } = vm.runInNewContext(`${code}\n({ computeOpenStatus, matchesMenuItem, rankMenuItem })`, { Intl, Date, Map, Object, String });
 
 const site = JSON.parse(readFileSync(new URL('../src/data/site.json', import.meta.url), 'utf8'));
 const data = (closures = []) => ({ tz: 'America/Los_Angeles', hours: site.hours, closures });
@@ -92,4 +92,17 @@ test('empty search matches everything', () => {
 test('vegetarian filter needs the v tag', () => {
   assert.ok(matchesMenuItem({ text: 'Veggie Panini', tags: ['v'] }, '', true));
   assert.ok(!matchesMenuItem({ text: 'Classic Panini', tags: [''] }, '', true));
+});
+
+test('ranked search favors exact names over category matches', () => {
+  assert.ok(rankMenuItem({name:'Espresso'},'espresso') > rankMenuItem({name:'Latte',category:'Espresso drinks'},'espresso'));
+});
+test('ingredient matching avoids substring false positives', () => {
+  assert.equal(rankMenuItem({name:'Chamomile'},'ham'),-1);
+  assert.ok(rankMenuItem({name:'Sando',description:'Ham and cheese'},'ham')>0);
+});
+test('synonyms, multiword queries, and vegetarian tags', () => {
+  assert.ok(rankMenuItem({name:'Italian Sando',description:'Mozzarella'},'sandwich mozzarella')>0);
+  assert.equal(rankMenuItem({name:'Italian Sando'},'sandwich',true),-1);
+  assert.ok(rankMenuItem({name:'Veggie Panini',tags:['v']},'panini',true)>0);
 });
