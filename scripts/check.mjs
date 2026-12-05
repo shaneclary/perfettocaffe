@@ -37,7 +37,7 @@ for (const [url, page] of Object.entries(pages)) {
   if (page.redirect) continue;
   const h = page.html;
   if (url === '/' || url === '/visit/') {
-    if (!h.includes('src="/assets/img/IMG_6582.jpeg"') || !h.includes('heritage-crop--storefront')) problems.push(`${url}: missing original storefront photo crop`);
+    if (!h.includes('src="/assets/img/IMG_6582.jpeg"') || !h.includes('class="heritage-portrait"') || h.includes('heritage-crop--storefront')) problems.push(`${url}: missing full original storefront portrait or unwanted crop`);
   }
   if (url === '/events/' && (!h.includes('src="/assets/img/IMG_6585.jpeg"') || !h.includes('heritage-crop--flowers'))) problems.push(`${url}: missing original floral photo crop`);
 

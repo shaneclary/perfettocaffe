@@ -724,12 +724,15 @@ h3 { line-height: 1.3; }
 @media(max-width:699px) { .heritage-grid { grid-template-columns:minmax(0,1fr); } .events-with-photo .wrap { padding:1rem; } .events-with-photo .floral-frame { margin-bottom:1.3rem; } }
 
 /* Owner-uploaded original JPEGs: exact crop coordinates in the source image.
-   Storefront: x=0, y=220, w=1290, h=650 of 1320x1859.
    Flowers: x=0, y=945, w=1320, h=708 of 1320x1653.
    Keep the crop constant across breakpoints and reserve space before image load. */
 .heritage-crop { position:relative; display:block; overflow:hidden; width:100%; background:var(--crema); }
-.heritage-crop--storefront { aspect-ratio:1290/650; }
 .heritage-crop--flowers { aspect-ratio:1320/708; }
 .heritage-crop .heritage-photo, .events-with-photo .floral-frame .heritage-crop .heritage-photo { position:absolute; top:0; left:0; display:block; height:auto; max-width:none; max-height:none; aspect-ratio:auto; object-fit:fill; border-radius:0; }
-.heritage-crop--storefront .heritage-photo { width:102.3255814%; transform:translateY(-11.8343195%); }
 .heritage-crop--flowers .heritage-photo { width:100%; transform:translateY(-57.1687840%); }
+
+/* Display the complete original storefront poster, including its typography.
+   Size the frame, never the crop; keep the full portrait visible on every device. */
+.heritage-portrait { display:block; width:100%; }
+.heritage-portrait .heritage-photo { position:static; display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:contain; transform:none; }
+.heritage-visit .heritage-frame,.heritage-visit-detail .heritage-frame { width:100%; max-width:32rem; box-sizing:border-box; margin-inline:auto; }
