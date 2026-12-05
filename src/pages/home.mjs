@@ -1,9 +1,11 @@
+import { storefront } from '../lib/heritage-photos.mjs';
 import { html, esc, openSummary, money } from '../lib/util.mjs';
 import { status, address, orderButton, menuMap, visitBlock, reviewNudge, seal } from '../lib/components.mjs';
 import { picture, preloadFor } from '../lib/images.mjs';
 
 export default function home(ctx) {
   const { site, menu, places, map } = ctx;
+  const storefrontPhoto = storefront();
   // "Find your favorite" data (src/data/menu.json > discover)
   const categories = menu.discover.categories;
   const allItems = menu.sections.flatMap((s) => s.items);
@@ -136,6 +138,7 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
   </div>
 </section>
 
+${storefrontPhoto ? html`<section class="heritage-visit" aria-labelledby="heritage-visit-heading"><div class="wrap heritage-grid"><figure class="heritage-frame">${storefrontPhoto}</figure><div class="heritage-copy"><p class="print-kicker">A presto · See you soon</p><h2 id="heritage-visit-heading" class="poster-title">Come by.</h2><p>Find us in Grover Beach, under the Perfetto sign and just off Highway 101.</p><p><a class="btn btn-primary" href="/visit/">Visit us</a></p></div></div></section>` : ''}
 ${visitBlock(site, { heading: 'Hours and how to find us' })}
 ${reviewNudge(site)}
 `,

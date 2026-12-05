@@ -1,3 +1,4 @@
+import { flowers } from '../lib/heritage-photos.mjs';
 import { html, esc } from '../lib/util.mjs';
 
 const fmtDate = (iso) =>
@@ -31,6 +32,7 @@ function eventSchema(site, e) {
 
 export default function events(ctx) {
   const { site, events } = ctx;
+  const flowerPhoto = flowers();
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: site.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value]));
   const today = `${parts.year}-${parts.month}-${parts.day}`;
   const upcoming = events.upcoming.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
@@ -45,8 +47,9 @@ export default function events(ctx) {
     crumbs: [{ name: 'Art and events', path: '/events/' }],
     schema: upcoming.map((e) => eventSchema(site, e)),
     body: html`
-<header class="page-head events-poster">
+<header class="page-head events-poster${flowerPhoto ? ' events-with-photo' : ''}">
   <div class="wrap">
+    ${flowerPhoto ? html`<figure class="heritage-frame floral-frame">${flowerPhoto}</figure>` : ''}
     <p class="print-kicker">Perfetto Caffe &amp; Bistro · Grover Beach</p>
     <h1 class="poster-title">Art &amp; events</h1><p class="print-subtitle" lang="it">Arte, caffè e compagnia</p>
     <p class="page-lede">Perfetto is part caffè, part small gallery. Local artists show work here, and every so often the shop hosts something a little unexpected, like a morning of coffee and belly dance with Dahlia Nitsan.</p>
