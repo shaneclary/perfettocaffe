@@ -1,4 +1,4 @@
-// Pure helpers, injected into the existing site.js IIFE by apply.py.
+// Pure helpers. build.mjs injects this file into the site.js IIFE; scripts/test-logic.mjs unit-tests it.
 const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function localCalendar(now, tz) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
