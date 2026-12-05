@@ -118,8 +118,8 @@ ${site.positioning}
 - Address: ${fullAddress(site.address)} (${site.landmark})
 - Phone: ${site.phoneDisplay}
 - Hours: ${site.hoursSummary}${site.closures.length ? ` Special closures: ${site.closures.map((c) => `${c.date} (${c.note})`).join('; ')}.` : ''}
-- Order ahead for pickup: ${site.url}/order/ (online orders until ${fmtTime(site.orderCutoff)})${site.links.showDelivery ? `\n- Delivery: DoorDash (${site.links.orderDelivery})` : ''}
-- Owners: ${site.owners} (since January 2023). Founded in ${site.founded} by ${site.founders}, a couple from Milan, as "8575 Perfetto Caffe".
+- Order ahead for pickup: ${site.url}/order/ (check the pickup menu for current ordering hours)${site.links.showDelivery ? `\n- Delivery: DoorDash (${site.links.orderDelivery})` : ''}
+- History: founded in ${site.founded} by ${site.founders}, a couple from Milan, as "8575 Perfetto Caffe". Jami Fisher is identified as owner in local news coverage.
 - Two espressos: an Italian espresso for Italian drinks (espresso, macchiato, cappuccino) and a local espresso for lattes, mochas and other café drinks.
 - Covered, enclosed patio; dogs welcome on the patio; toys and books for kids; art shows by local artists.
 - Vegetarian options, gluten-free bread (+$1.80), a gluten-free and dairy-free cookie, non-dairy milk.

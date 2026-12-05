@@ -9,7 +9,7 @@
   ],
   "url": "https://perfettocaffe.vercel.app",
   "tagline": "The Central Coast's little corner of Italy",
-  "description": "Perfetto Caffe is the Central Coast's little corner of Italy: a small caffè on El Camino Real in Grover Beach, California, just off Highway 101, serving Italian and local espresso, pressed panini, sandos, salads and fresh pastries on a covered, dog-friendly patio. Opened by a couple from Milan in 2017 and owned by Jami and Brian Fisher since 2023.",
+  "description": "Perfetto Caffe is the Central Coast's little corner of Italy: a small caffè on El Camino Real in Grover Beach, California, just off Highway 101, serving Italian and local espresso, pressed panini, sandos, salads and fresh pastries on a covered, dog-friendly patio. Opened by a couple from Milan in 2017 and under new ownership since 2023.",
   "phone": "+18059947112",
   "phoneDisplay": "(805) 994-7112",
   "email": "jdogg3654@gmail.com",
@@ -83,7 +83,7 @@
   "links": {
     "orderPickup": "https://order.spoton.com/65de1cfa9bdb0e7d1c7bfe74/pickup",
     "orderDelivery": "https://www.doordash.com/store/perfetto-caffe-grover-beach-25044805/",
-    "_delivery": "DoorDash listing confirmed active (Dec 2026). Uber Eats is listed in the blueprint but unverified; set showUberEats to true once confirmed.",
+    "_delivery": "DoorDash listing exists; service availability varies. Uber Eats remains disabled pending confirmation.",
     "uberEats": "https://www.ubereats.com/store/8575-perfetto-caffe/2dsIwtV3Ug-fT8p7G-0G8g",
     "showUberEats": false,
     "showDelivery": true,
@@ -108,10 +108,6 @@
       "value": true
     },
     {
-      "name": "Kid-friendly, with toys and books on the patio",
-      "value": true
-    },
-    {
       "name": "Order ahead for pickup",
       "value": true
     },
@@ -126,11 +122,19 @@
     {
       "name": "Non-dairy milk available",
       "value": true
+    },
+    {
+      "name": "Accessible parking spaces",
+      "value": true
+    },
+    {
+      "name": "Accessible restrooms",
+      "value": true
     }
   ],
-  "_visitDetails": "Fill these in once confirmed with Jami. Empty values keep the section hidden.",
-  "parking": "",
-  "accessibility": "",
+  "_visitDetails": "Accessible parking and restrooms transcribed from the owner-provided original website screenshot; current conditions and further access details await owner confirmation.",
+  "parking": "Accessible parking spaces are available, as stated on our original website.",
+  "accessibility": "Our original website identifies accessible parking spaces and restrooms. Please call us if you have specific access requirements.",
   "_analytics": "Set to true after turning on Web Analytics in the Vercel project (Analytics tab). Cookie-free, no banner needed.",
   "vercelAnalytics": false,
   "positioning": "The Central Coast's little corner of Italy. Good coffee, good food, familiar faces.",

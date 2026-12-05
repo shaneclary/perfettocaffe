@@ -36,17 +36,17 @@ ${visitBlock(site, { heading: 'Open hours', headingLevel: 2 })}
   ${site.parking ? html`<section aria-labelledby="parking"><h2 id="parking">Parking</h2><p>${esc(site.parking)}</p></section>` : ''}
   ${site.accessibility ? html`<section aria-labelledby="access"><h2 id="access">Accessibility</h2><p>${esc(site.accessibility)}</p></section>` : ''}
   <section aria-labelledby="order-ahead">
-    <h2 id="order-ahead">Skip the wait</h2>
-    <p>Order ahead online and pick it up when it's ready. Online orders run until ${fmtTime(site.orderCutoff)}, fifteen minutes before close.</p>
+    <h2 id="order-ahead">Order ahead</h2>
+    <p>Order ahead online and pick it up when it's ready. Check the pickup menu for current ordering hours and availability.</p>
     <p><a class="btn btn-primary" href="/order/">Order for pickup</a></p>
-    ${site.links.showDelivery ? html`<p>Staying in? Delivery is available through <a href="${esc(site.links.orderDelivery)}" rel="noopener">DoorDash</a>${site.links.showUberEats ? html` and <a href="${esc(site.links.uberEats)}" rel="noopener">Uber Eats</a>` : ''}.</p>` : ''}
+    ${site.links.showDelivery ? html`<p>Staying in? Check delivery availability through <a href="${esc(site.links.orderDelivery)}" rel="noopener">DoorDash</a>${site.links.showUberEats ? html` and <a href="${esc(site.links.uberEats)}" rel="noopener">Uber Eats</a>` : ''}.</p>` : ''}
   </section>
   <section class="patio-invitation" aria-labelledby="patio-booking"><p class="print-kicker">Make it a gathering</p><h2 id="patio-booking">Meet us on the patio.</h2><p>Call to ask about reserving our patio for events.</p><p><a class="btn btn-primary" href="tel:${site.phone}">Call the caffè</a></p></section>
   <section aria-labelledby="good-to-know">
     <h2 id="good-to-know">Good to know</h2>
     <ul class="patio-list" role="list">
-      <li>The covered, enclosed patio has room for strollers, and dogs are welcome out there.</li>
-      <li>There are toys and books for kids on the patio.</li>
+      <li>The covered patio welcomes dogs.</li>
+      <li>Call ahead with questions about family seating or access.</li>
       <li>Non-dairy milk and gluten-free bread are available. Tell us about allergies when you order.</li>
       <li>Hours can change around holidays. Check <a href="${esc(site.links.instagram)}" rel="noopener">Instagram</a> or call ahead.</li>
     </ul>

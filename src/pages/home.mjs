@@ -59,7 +59,7 @@ export default function home(ctx) {
         <div class="discover-content"><span class="discover-number" aria-hidden="true">0${i+1}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span></div>
       </a>`)}
     </div>
-    <h3 class="featured-heading">A few house favorites</h3>
+    <h3 class="featured-heading">A few things to try</h3>
     <div class="featured-grid">
       ${featured.map((i) => html`<article class="featured-card">
         <h3><a href="/menu/#item-${i.id}">${esc(i.name)}</a></h3>
@@ -105,17 +105,17 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
       <li>
         <p class="year">2017</p>
         <h3>Milan comes to Grover Beach</h3>
-        <p>Laura and Gennaro, a couple from Milan, open 8575 Perfetto Caffe and make everything the traditional way, from the espresso and cappuccino to the panini.</p>
+        <p>Laura and Gennaro, a couple from Milan, open 8575 Perfetto Caffe bringing Italian coffee and café food to the Central Coast.</p>
       </li>
       <li>
         <p class="year">2023</p>
-        <h3>New hands, same recipes</h3>
-        <p>On January 6, ${esc(site.owners)} take over. They keep the name, the ingredients and the Italian espresso, and add scones, biscotti and homemade soup.</p>
+        <h3>A new chapter</h3>
+        <p>In 2023, a new chapter begins under Jami Fisher. Italian espresso remains part of Perfetto's identity.</p>
       </li>
       <li>
         <p class="year">Today</p>
         <h3>Coffee, art and conversation</h3>
-        <p>Jami's three loves since her days at the Honeymoon Cafe in Pismo. The shop hosts art shows by local artists, and Jami is usually behind the counter.</p>
+        <p>The patio has hosted local art, and the café has supported community causes.</p>
       </li>
     </ol>
     <p><a class="text-link" href="/our-story/">Read the whole story</a></p>
@@ -126,12 +126,12 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
   <div class="wrap patio-grid">
     <div class="patio-copy">
       <p class="print-kicker">Un momento · A little moment</p><h2 id="patio-heading">Stay a while on the patio</h2>
-      <p>Out back is a covered, enclosed patio with a garden feel and plenty of room, including space for strollers. Reviewers describe it as relaxing and garden-like.</p>
+      <p>Out back is a covered, enclosed patio with a garden feel.</p>
       <ul class="patio-list" role="list">
         <li>Covered and enclosed</li>
         <li>Dogs are welcome on the patio</li>
-        <li>Toys and books for kids, so the grown-ups can finish their coffee</li>
-        <li>Art shows by local artists</li>
+        <li>Ask us about patio gatherings and family visits</li>
+        <li>A setting for local art and gatherings</li>
       </ul>
     </div>
     ${picture('iced-coffee', { alt: 'Two iced coffees with cream swirling through the ice, on a patio table', sizes: '(min-width: 960px) 38vw, 100vw', cls: 'patio-photo' })}

@@ -42,7 +42,7 @@ export default function events(ctx) {
     title: 'Art Shows and Events | Perfetto Caffe, Grover Beach',
     ogTitle: 'Art and events at Perfetto Caffe',
     description:
-      'Art shows by local artists and small events at Perfetto Caffe in Grover Beach. See what is coming up, or find out how to show your work on our walls.',
+      'Art and patio gatherings at Perfetto Caffe in Grover Beach. Check the calendar or contact the café about hosting a gathering.',
     bodyClass: 'events',
     crumbs: [{ name: 'Art and events', path: '/events/' }],
     schema: upcoming.map((e) => eventSchema(site, e)),
@@ -52,7 +52,7 @@ export default function events(ctx) {
     ${flowerPhoto ? html`<figure class="heritage-frame floral-frame">${flowerPhoto}</figure>` : ''}
     <p class="print-kicker">Perfetto Caffe &amp; Bistro · Grover Beach</p>
     <h1 class="poster-title">Art &amp; events</h1><p class="print-subtitle" lang="it">Arte, caffè e compagnia</p>
-    <p class="page-lede">Perfetto is part caffè, part small gallery. Local artists show work here, and every so often the shop hosts something a little unexpected, like a morning of coffee and belly dance with Dahlia Nitsan.</p>
+    <p class="page-lede">Coffee, art and good company. Perfetto has welcomed local art on the patio, including a <a href="https://community.newtimesslo.com/sanluisobispo/perfetto-cafe/Location?oid=14145064" rel="noopener">documented art show on August 19, 2023</a>.</p>
   </div>
 </header>
 <div class="wrap prose-page">
@@ -67,13 +67,13 @@ export default function events(ctx) {
               <p>${esc(e.description)}</p>
             </li>`,
           )}</ul>`
-        : html`<p class="empty">Nothing is on the calendar yet. Follow <a href="${esc(site.links.instagram)}" rel="noopener">${esc(site.links.instagramHandle)}</a> on Instagram to hear about the next art show first.</p>`
+        : html`<p class="empty">No upcoming events are published here yet. Follow <a href="${esc(site.links.instagram)}" rel="noopener">${esc(site.links.instagramHandle)}</a> on Instagram or call the café for the latest news.</p>`
     }
   </section>
   <section class="patio-invitation" aria-labelledby="gather-h"><p class="print-kicker">The garden patio</p><h2 id="gather-h">A place to gather.</h2><p>Call us to ask about reserving the patio for your next gathering.</p><p><a class="btn btn-primary" href="tel:${site.phone}">Call ${esc(site.phoneDisplay)}</a></p></section>
   <section aria-labelledby="artists-h">
-    <h2 id="artists-h">Show your work at Perfetto</h2>
-    <p>If you're a Central Coast artist looking for walls, we'd like to see what you make. Stop by and ask for Jami, call <a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a>, or send a message on <a href="${esc(site.links.instagram)}" rel="noopener">Instagram</a> with a few photos of your work.</p>
+    <h2 id="artists-h">Ask about art at Perfetto</h2>
+    <p>Interested in displaying art or organizing a gathering? Ask about current opportunities. Stop by, call <a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a>, or send a message on <a href="${esc(site.links.instagram)}" rel="noopener">Instagram</a> to inquire.</p>
   </section>
 </div>
 `,
