@@ -1,8 +1,10 @@
+import { storefront } from '../lib/heritage-photos.mjs';
 import { html, esc, fmtTime } from '../lib/util.mjs';
 import { visitBlock, reviewNudge } from '../lib/components.mjs';
 
 export default function visit(ctx) {
   const { site } = ctx;
+  const storefrontPhoto = storefront();
   return {
     path: '/visit/',
     title: 'Hours and Directions | Perfetto Caffe, Grover Beach, CA',
@@ -18,6 +20,7 @@ export default function visit(ctx) {
   <p class="visit-poster-contact"><a href="${esc(site.links.directions)}">${esc(site.address.street)} · ${esc(site.address.city)}</a><br><a class="visit-poster-phone" href="tel:${site.phone}">${esc(site.phoneDisplay)}</a></p>
   </div>
 </header>
+${storefrontPhoto ? html`<div class="wrap heritage-visit-detail"><figure class="heritage-frame">${storefrontPhoto}<figcaption>Look for the Perfetto Caffe sign on El Camino Real.</figcaption></figure></div>` : ''}
 ${visitBlock(site, { heading: 'Open hours', headingLevel: 2 })}
 <div class="wrap prose-page visit-more">
   <section aria-labelledby="getting-here">

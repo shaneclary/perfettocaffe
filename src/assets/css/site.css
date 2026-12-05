@@ -708,3 +708,17 @@ h3 { line-height: 1.3; }
 @media(max-width:699px) { .menu-columns,.page-events .prose-page { grid-template-columns:minmax(0,1fr); } .page-events .prose-page>section:first-child { grid-column:auto; } .menu-section { scroll-margin-top:1rem; } .hero-script { font-size:clamp(2rem,7.4vw,3rem); } }
 @media(max-width:360px) { .discover-card { border-right:0; border-bottom:1px solid var(--ink); } .discover-card:last-child { border-bottom:0; } .hero-display { font-size:2.75rem; } .menu-section { padding:.65rem; } }
 @media print { .menu-columns { display:block; columns:2; } .menu-section { margin-bottom:1rem; break-inside:avoid; } .menu-section h2,.menu-name { color:#000; } .page-head { background:white; } .print-kicker { color:#000; } }
+
+/* Heritage photography — original café images, cropped rather than recreated. */
+.heritage-visit { padding-block:var(--space-section); background:var(--crema); border-block:4px double var(--rule); }
+.heritage-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; }
+.heritage-frame { margin:0; min-width:0; padding:5px; border:1px solid var(--ink); background:var(--paper); }
+.heritage-photo { display:block; width:100%; height:auto; }
+.heritage-copy h2 { font-size:clamp(2.8rem,5vw,4.5rem); color:var(--ink); }
+.heritage-copy p { max-width:35ch; }
+.heritage-visit-detail { padding-top:2rem; }
+.heritage-visit-detail .heritage-frame { max-width:62rem; margin-inline:auto; }
+.heritage-visit-detail figcaption { padding:.65rem .5rem .25rem; font-size:1rem; color:var(--ink-soft); }
+.events-with-photo .floral-frame { max-width:58rem; margin:0 auto 2rem; border-color:var(--terracotta); }
+.events-with-photo .floral-frame .heritage-photo { aspect-ratio: 1320/708; object-fit:cover; }
+@media(max-width:699px) { .heritage-grid { grid-template-columns:minmax(0,1fr); } .events-with-photo .wrap { padding:1rem; } .events-with-photo .floral-frame { margin-bottom:1.3rem; } }
