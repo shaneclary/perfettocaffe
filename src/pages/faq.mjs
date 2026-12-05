@@ -40,7 +40,7 @@ export default function faq(ctx) {
     body: html`
 <header class="page-head">
   <div class="wrap">
-    <h1>Questions we get asked</h1>
+    <p class="print-kicker">At your service</p><h1>Good to know.</h1>
     <p class="page-lede">If yours isn't here, call <a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a> during open hours.</p>
   </div>
 </header>

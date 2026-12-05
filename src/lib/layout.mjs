@@ -133,6 +133,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots"
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/oswald-v4-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/lora-v3-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${assets.cssHash}">

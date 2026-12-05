@@ -28,8 +28,8 @@ export default function home(ctx) {
 <section class="hero" aria-labelledby="hero-heading">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">Grover Beach · Est. ${esc(site.founded)}</p>
-      <h1 id="hero-heading">A little Italy.<br>Close to home.</h1>
+      <p class="hero-kicker"><span lang="it">Buongiorno!</span> <span class="hero-edition">Grover Beach · Est. ${esc(site.founded)}</span></p>
+      <h1 id="hero-heading"><span class="hero-display">A little Italy.</span><br><span class="hero-script">Close to home.</span></h1>
       <p class="hero-lede">Italian espresso, pressed panini, fresh pastries and familiar faces. Your neighborhood caffè, just off Highway 101.</p>
       <div class="btn-row">
         ${orderButton(site)}
@@ -50,15 +50,14 @@ export default function home(ctx) {
 
 <section class="discover" aria-labelledby="discover-heading">
   <div class="wrap">
-    <h2 id="discover-heading">Find your favorite</h2>
+    <p class="print-kicker">La carta · The menu</p><h2 id="discover-heading" class="poster-title">Something delicious</h2>
     <p class="section-lede">A quick espresso, a leisurely breakfast or lunch on the patio.</p>
     <div class="discover-grid">
       ${categories.map((c, i) => html`<a class="discover-card" href="/menu/#${c.id}">
-        ${c.id === "italian-coffee" ? picture("espresso", { alt: "Italian espresso in glass cups", sizes: "(min-width: 960px) 24vw, 45vw", cls: "discover-image" }) : ""}
-        <div class="discover-content">${c.id !== "italian-coffee" ? html`<span class="discover-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>` : ""}<h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span></div>
+        <div class="discover-content"><span class="discover-number" aria-hidden="true">0${i+1}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span></div>
       </a>`)}
     </div>
-    <h3 class="featured-heading">A few things to try</h3>
+    <h3 class="featured-heading">A few house favorites</h3>
     <div class="featured-grid">
       ${featured.map((i) => html`<article class="featured-card">
         <h3><a href="/menu/#item-${i.id}">${esc(i.name)}</a></h3>
@@ -72,7 +71,7 @@ export default function home(ctx) {
 
 <section class="two-coffees" aria-labelledby="coffees-heading">
   <div class="wrap">
-    <h2 id="coffees-heading">Two espressos behind one bar</h2>
+    <p class="print-kicker">Al banco · At the counter</p><h2 id="coffees-heading">Two espressos behind one bar</h2>
     <p class="section-lede">There are two espressos on the counter: an Italian one for the classic Italian drinks, and a local one for everything else.</p>
     <div class="coffees-grid">
       <article class="coffee">
@@ -99,7 +98,7 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
 
 <section class="story-teaser" aria-labelledby="story-heading">
   <div class="wrap">
-    <h2 id="story-heading">Good coffee. Familiar faces.</h2>
+    <p class="print-kicker">La nostra storia · Our story</p><h2 id="story-heading">Good coffee. Familiar faces.</h2>
     <ol class="timeline" role="list">
       <li>
         <p class="year">2017</p>
@@ -124,7 +123,7 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
 <section class="patio" aria-labelledby="patio-heading">
   <div class="wrap patio-grid">
     <div class="patio-copy">
-      <h2 id="patio-heading">Stay a while on the patio</h2>
+      <p class="print-kicker">Un momento · A little moment</p><h2 id="patio-heading">Stay a while on the patio</h2>
       <p>Out back is a covered, enclosed patio with a garden feel and plenty of room, including space for strollers. Reviewers describe it as relaxing and garden-like.</p>
       <ul class="patio-list" role="list">
         <li>Covered and enclosed</li>

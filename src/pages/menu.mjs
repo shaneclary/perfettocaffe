@@ -45,7 +45,7 @@ export default function menuPage(ctx) {
 
   const sections = menu.sections.map(
     (s) => html`<section class="menu-section" id="${s.id}" aria-labelledby="${s.id}-h">
-      <h2 id="${s.id}-h">${esc(s.name)}</h2>
+      <h2 id="${s.id}-h" class="${["italian-coffee","signature","breakfast-panini","breakfast-sandos","panini","sandos","salads-soup"].includes(s.id) ? "menu-script-heading" : "menu-poster-heading"}">${esc(s.name)}</h2>
       ${s.intro || unpriced(s) ? html`<p class="menu-section-intro">${esc([s.intro, unpriced(s) ? 'Prices for these are on our pickup menu.' : ''].filter(Boolean).join(' '))}</p>` : ''}
       <ul class="menu-items" role="list">
         ${s.items.map(
@@ -92,8 +92,8 @@ export default function menuPage(ctx) {
     body: html`
 <header class="page-head">
   <div class="wrap">
-    <h1>Menu</h1>
-    <p class="page-lede">Italian and local espresso, panini pressed on sourdough, sandos on toasted French rolls, salads, soup and the pastry case. Most of it is named for a place in Italy, and the map at the bottom shows where.</p>
+    <p class="print-kicker">Italian coffee house &amp; bistro · Grover Beach</p><h1 class="poster-title menu-masthead">The menu</h1><p class="print-subtitle" lang="it">Caffè, panini e qualcosa di dolce</p>
+    <p class="page-lede">Italian and local espresso, pressed panini, toasted sandos, salads, soup and pastries. Explore the Italian places that inspired our menu.</p>
     <div class="btn-row">${orderButton(site)}<a class="btn btn-secondary" href="#menu-map">Explore the map</a></div>
     <ul class="menu-notes" role="list">${[menu.note, ...menu.dietary].map((n) => html`<li>${esc(n)}</li>`)}</ul>
   </div>

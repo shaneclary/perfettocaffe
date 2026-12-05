@@ -19,7 +19,7 @@ export default function story(ctx) {
 <header class="page-head">
   <div class="wrap page-head-grid">
     <div>
-      <h1>Two couples, one caffè</h1>
+      <p class="print-kicker">La nostra storia · Since 2017</p><h1>Two couples,<br><em>one caffè.</em></h1>
       <p class="page-lede">Perfetto started as a little piece of Milan on El Camino Real. Six years later it changed hands, and almost nothing else changed with it.</p>
     </div>
     ${seal('story-seal')}

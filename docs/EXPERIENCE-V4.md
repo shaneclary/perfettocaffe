@@ -1,0 +1,3 @@
+# Perfetto V4 — print heritage
+
+Reference: original café menu boards and visit poster provided by the client. Four type voices: Oswald for condensed poster headlines, Bodoni for expressive italic accents, Lora for editorial reading, Archivo for utility. Existing landing photograph and original brand logo retained. Menu data, search, order links and maps unchanged. Floral event photo from the client is still pending an original-image asset upload; the events masthead uses a framed rose-paper composition in the meantime. No invented food or event photography. Old screenshot prices must not overwrite current pickup data. Browser visual and accessibility audit still required.
