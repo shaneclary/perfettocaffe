@@ -45,9 +45,10 @@ export default function events(ctx) {
     crumbs: [{ name: 'Art and events', path: '/events/' }],
     schema: upcoming.map((e) => eventSchema(site, e)),
     body: html`
-<header class="page-head">
+<header class="page-head events-poster">
   <div class="wrap">
-    <h1>Art and events</h1>
+    <p class="print-kicker">Perfetto Caffe &amp; Bistro · Grover Beach</p>
+    <h1 class="poster-title">Art &amp; events</h1><p class="print-subtitle" lang="it">Arte, caffè e compagnia</p>
     <p class="page-lede">Perfetto is part caffè, part small gallery. Local artists show work here, and every so often the shop hosts something a little unexpected, like a morning of coffee and belly dance with Dahlia Nitsan.</p>
   </div>
 </header>
@@ -66,6 +67,7 @@ export default function events(ctx) {
         : html`<p class="empty">Nothing is on the calendar yet. Follow <a href="${esc(site.links.instagram)}" rel="noopener">${esc(site.links.instagramHandle)}</a> on Instagram to hear about the next art show first.</p>`
     }
   </section>
+  <section class="patio-invitation" aria-labelledby="gather-h"><p class="print-kicker">The garden patio</p><h2 id="gather-h">A place to gather.</h2><p>Call us to ask about reserving the patio for your next gathering.</p><p><a class="btn btn-primary" href="tel:${site.phone}">Call ${esc(site.phoneDisplay)}</a></p></section>
   <section aria-labelledby="artists-h">
     <h2 id="artists-h">Show your work at Perfetto</h2>
     <p>If you're a Central Coast artist looking for walls, we'd like to see what you make. Stop by and ask for Jami, call <a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a>, or send a message on <a href="${esc(site.links.instagram)}" rel="noopener">Instagram</a> with a few photos of your work.</p>

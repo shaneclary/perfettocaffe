@@ -48,7 +48,7 @@ export function journalIndex(ctx) {
     crumbs: [{ name: 'Journal', path: '/journal/' }],
     body: html`
 <header class="page-head"><div class="wrap">
-  <h1>Journal</h1>
+  <p class="print-kicker">Il giornale · Notes from the counter</p><h1 class="poster-title">The journal</h1>
   <p class="page-lede">Things we explain across the counter a lot, written down, plus a few ways to spend the rest of your morning.</p>
 </div></header>
 <div class="wrap prose-page">
@@ -79,6 +79,7 @@ export function italianCoffee(ctx) {
     schema: article(site, { path, headline: 'How to order Italian coffee', description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
+  <p class="print-kicker"><a href="/journal/">Il giornale · Perfetto journal</a></p>
   <h1>How to order Italian coffee</h1>
   <p class="page-lede">The Italian side of our menu, explained. Pick how deep you want to go.</p>
   <div class="level-switch" role="group" aria-label="Choose a reading level" data-level-switch hidden>
@@ -158,6 +159,7 @@ export function groverMorning(ctx) {
     schema: article(site, { path, headline: "A morning on the Central Coast, Jami's way", description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
+  <p class="print-kicker"><a href="/journal/">Il giornale · Perfetto journal</a></p>
   <h1>A morning on the Central Coast, Jami's way</h1>
   <p class="page-lede">Jami calls herself a beach person who also loves the hills. In a 2023 interview she named the places she'd take a friend who was visiting. Here they are, with a few of our own neighbors added.</p>
 </div></header>
@@ -217,6 +219,7 @@ export function panini(ctx) {
     schema: article(site, { path, headline: 'Panini, the Italian way', description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
+  <p class="print-kicker"><a href="/journal/">Il giornale · Perfetto journal</a></p>
   <h1>Panini, the Italian way</h1>
   <p class="page-lede">A short field guide to the sandwiches on our menu: what the word means, how we make them, and where the ingredients come from.</p>
 </div></header>
@@ -272,6 +275,7 @@ export function highway101(ctx) {
     schema: article(site, { path, headline: 'A Highway 101 coffee stop in Grover Beach', description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
+  <p class="print-kicker"><a href="/journal/">Il giornale · Perfetto journal</a></p>
   <h1>A Highway 101 coffee stop in Grover Beach</h1>
   <p class="page-lede">For road trips up and down the coast, a morning at the dunes, or a beach day in Pismo: real espresso and a hot panino, a couple of minutes off the freeway.</p>
 </div></header>

@@ -13,8 +13,9 @@ export default function visit(ctx) {
     body: html`
 <header class="page-head">
   <div class="wrap">
-    <h1>Hours and directions</h1>
+    <p class="print-subtitle" lang="it">A presto!</p><h1 class="poster-title">See you soon.<br>Visit us.</h1>
     <p class="page-lede">${esc(site.hoursSummary)} You'll find us ${esc(site.landmark)}, a few minutes from Pismo Beach, Arroyo Grande and Oceano.</p>
+  <p class="visit-poster-contact"><a href="${esc(site.links.directions)}">${esc(site.address.street)} · ${esc(site.address.city)}</a><br><a class="visit-poster-phone" href="tel:${site.phone}">${esc(site.phoneDisplay)}</a></p>
   </div>
 </header>
 ${visitBlock(site, { heading: 'Open hours', headingLevel: 2 })}
@@ -37,6 +38,7 @@ ${visitBlock(site, { heading: 'Open hours', headingLevel: 2 })}
     <p><a class="btn btn-primary" href="/order/">Order for pickup</a></p>
     ${site.links.showDelivery ? html`<p>Staying in? Delivery is available through <a href="${esc(site.links.orderDelivery)}" rel="noopener">DoorDash</a>${site.links.showUberEats ? html` and <a href="${esc(site.links.uberEats)}" rel="noopener">Uber Eats</a>` : ''}.</p>` : ''}
   </section>
+  <section class="patio-invitation" aria-labelledby="patio-booking"><p class="print-kicker">Make it a gathering</p><h2 id="patio-booking">Meet us on the patio.</h2><p>Call to ask about reserving our patio for events.</p><p><a class="btn btn-primary" href="tel:${site.phone}">Call the caffè</a></p></section>
   <section aria-labelledby="good-to-know">
     <h2 id="good-to-know">Good to know</h2>
     <ul class="patio-list" role="list">
