@@ -1,0 +1,119 @@
+[
+  {
+    "id": "dolomiti",
+    "name": "The Dolomites",
+    "italian": "Dolomiti",
+    "lat": 46.41,
+    "lon": 11.84,
+    "label": "left",
+    "about": "Pale limestone peaks in Italy's far northeast. The drink comes in layers too: hazelnut, cream, iced coffee and a caramel drizzle."
+  },
+  {
+    "id": "como",
+    "name": "Lake Como",
+    "italian": "Lago di Como",
+    "lat": 46.0,
+    "lon": 9.27,
+    "label": "left",
+    "about": "A long glacial lake an hour north of Milan, lined with villas and mountain villages."
+  },
+  {
+    "id": "milano",
+    "name": "Milan",
+    "italian": "Milano",
+    "lat": 45.464,
+    "lon": 9.19,
+    "label": "left",
+    "about": "Hometown of Laura and Gennaro, who opened Perfetto in 2017. Milan is also where the espresso machine grew up: Bezzera patented his in 1901 and Gaggia gave it crema in the 1940s. Our Italian coffee is pulled in that tradition."
+  },
+  {
+    "id": "venezia",
+    "name": "Venice",
+    "italian": "Venezia",
+    "lat": 45.44,
+    "lon": 12.33,
+    "label": "right",
+    "about": "The city of canals at the top of the Adriatic. Its sando stacks salame, ham and mozzarella with a little spicy mayo."
+  },
+  {
+    "id": "cremona",
+    "name": "Cremona",
+    "italian": "Cremona",
+    "lat": 45.13,
+    "lon": 10.02,
+    "label": "right",
+    "about": "A river town on the Po famous for violins and for torrone, the honey-and-nut nougat the Torroncino is named after."
+  },
+  {
+    "id": "parma",
+    "name": "Parma",
+    "italian": "Parma",
+    "lat": 44.8,
+    "lon": 10.33,
+    "label": "right",
+    "about": "Home of prosciutto di Parma, the best-known prosciutto crudo, which is what puts the crudo in the Crudo Sando."
+  },
+  {
+    "id": "cinque-terre",
+    "name": "Cinque Terre",
+    "italian": "Cinque Terre",
+    "lat": 44.13,
+    "lon": 9.71,
+    "label": "left",
+    "about": "Five fishing villages stacked on the cliffs of the Ligurian coast."
+  },
+  {
+    "id": "toscana",
+    "name": "Tuscany and Siena",
+    "italian": "Toscana",
+    "lat": 43.32,
+    "lon": 11.33,
+    "label": "right",
+    "about": "Hill towns, olive groves and Siena's shell-shaped piazza. Two menu items live here."
+  },
+  {
+    "id": "roma",
+    "name": "Rome",
+    "italian": "Roma",
+    "lat": 41.9,
+    "lon": 12.5,
+    "label": "right",
+    "about": "Pecorino romano, the sharp sheep's-milk cheese in this five-cheese panino, takes its name from Rome."
+  },
+  {
+    "id": "capri",
+    "name": "Capri",
+    "italian": "Capri",
+    "lat": 40.55,
+    "lon": 14.24,
+    "label": "left",
+    "about": "Insalata caprese means salad in the style of Capri, the island at the mouth of the Bay of Naples."
+  },
+  {
+    "id": "amalfi",
+    "name": "The Amalfi Coast",
+    "italian": "Costiera Amalfitana",
+    "lat": 40.65,
+    "lon": 14.6,
+    "label": "right",
+    "about": "Positano and Amalfi are neighbors on the same cliffside road south of Naples, so their panino and sando share a pin."
+  },
+  {
+    "id": "mediterraneo",
+    "name": "The Mediterranean",
+    "italian": "Mar Mediterraneo",
+    "lat": 39.6,
+    "lon": 11.9,
+    "label": "left",
+    "about": "The sea that wraps around all of it."
+  },
+  {
+    "id": "sicilia",
+    "name": "Sicily",
+    "italian": "Sicilia",
+    "lat": 37.6,
+    "lon": 14.1,
+    "label": "right",
+    "about": "Italy's prized pistachios grow around Bronte, on the slopes of Mount Etna. Hence the pistachio in the Sicily Mocha."
+  }
+]

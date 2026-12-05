@@ -1,0 +1,138 @@
+{
+  "_readme": "Single source of truth. Change hours, phone, links or the announcement here, run `npm run build`, and every page, the structured data, sitemap and llms.txt update together.",
+  "name": "Perfetto Caffe",
+  "legalName": "Perfetto Cafe Inc",
+  "alternateNames": [
+    "8575 Perfetto Caffe",
+    "Perfetto Cafe",
+    "Perfetto Caffe Grover Beach"
+  ],
+  "url": "https://perfettocaffe.com",
+  "tagline": "The Central Coast's little corner of Italy",
+  "description": "Perfetto Caffe is the Central Coast's little corner of Italy: a small caffè on El Camino Real in Grover Beach, California, just off Highway 101, serving Italian and local espresso, pressed panini, sandos, salads and fresh pastries on a covered, dog-friendly patio. Opened by a couple from Milan in 2017 and owned by Jami and Brian Fisher since 2023.",
+  "phone": "+18059947112",
+  "phoneDisplay": "(805) 994-7112",
+  "email": "jdogg3654@gmail.com",
+  "address": {
+    "street": "1750 El Camino Real, Suite B",
+    "city": "Grover Beach",
+    "region": "CA",
+    "postal": "93433",
+    "country": "US"
+  },
+  "geo": {
+    "lat": 35.1294804,
+    "lon": -120.6083431
+  },
+  "landmark": "on El Camino Real near the Oak Park Boulevard exit off Highway 101",
+  "areaServed": [
+    "Grover Beach",
+    "Pismo Beach",
+    "Arroyo Grande",
+    "Oceano",
+    "Shell Beach",
+    "Nipomo",
+    "San Luis Obispo"
+  ],
+  "timezone": "America/Los_Angeles",
+  "hours": [
+    {
+      "day": "Monday",
+      "closed": true
+    },
+    {
+      "day": "Tuesday",
+      "closed": true
+    },
+    {
+      "day": "Wednesday",
+      "opens": "07:00",
+      "closes": "14:00"
+    },
+    {
+      "day": "Thursday",
+      "opens": "07:00",
+      "closes": "14:00"
+    },
+    {
+      "day": "Friday",
+      "opens": "07:00",
+      "closes": "14:00"
+    },
+    {
+      "day": "Saturday",
+      "opens": "07:00",
+      "closes": "14:00"
+    },
+    {
+      "day": "Sunday",
+      "opens": "07:00",
+      "closes": "14:00"
+    }
+  ],
+  "hoursSummary": "Wednesday to Sunday, 7 AM to 2 PM. Closed Monday and Tuesday.",
+  "orderCutoff": "13:45",
+  "_closures": "Add one-off closures as { \"date\": \"2026-12-25\", \"note\": \"Closed for Christmas\" }. The open/closed badge and the structured data both respect them.",
+  "closures": [],
+  "_announcement": "Optional one-line banner across the top of every page. Leave empty to hide.",
+  "announcement": "",
+  "founded": "2017",
+  "founders": "Laura and Gennaro",
+  "owners": "Jami and Brian Fisher",
+  "ownersSince": "2023-01-06",
+  "links": {
+    "orderPickup": "https://order.spoton.com/65de1cfa9bdb0e7d1c7bfe74/pickup",
+    "orderDelivery": "https://www.doordash.com/store/perfetto-caffe-grover-beach-25044805/",
+    "_delivery": "DoorDash listing confirmed active (Dec 2026). Uber Eats is listed in the blueprint but unverified; set showUberEats to true once confirmed.",
+    "uberEats": "https://www.ubereats.com/store/8575-perfetto-caffe/2dsIwtV3Ug-fT8p7G-0G8g",
+    "showUberEats": false,
+    "showDelivery": true,
+    "instagram": "https://www.instagram.com/perfettocafe/",
+    "instagramHandle": "@perfettocafe",
+    "facebook": "https://www.facebook.com/p/Perfetto-Cafe-100047370049860/",
+    "yelp": "https://www.yelp.com/biz/perfetto-caffe-grover-beach-2",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Perfetto+Caffe%2C+1750+El+Camino+Real+Suite+B%2C+Grover+Beach%2C+CA+93433",
+    "_googleReview": "Replace with the direct review link from Google Business Profile (Ask for reviews > copy link, looks like https://g.page/r/XXXX/review). The printed QR code points at perfettocaffe.com/review, so it never needs reprinting.",
+    "googleReview": "https://www.google.com/maps/search/?api=1&query=Perfetto+Caffe%2C+1750+El+Camino+Real+Suite+B%2C+Grover+Beach%2C+CA+93433",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=Perfetto+Caffe%2C+1750+El+Camino+Real+Suite+B%2C+Grover+Beach%2C+CA+93433",
+    "appleMaps": "https://maps.apple.com/?q=Perfetto+Caffe&address=1750+El+Camino+Real+Suite+B,+Grover+Beach,+CA+93433&ll=35.1294804,-120.6083431",
+    "mapEmbed": "https://www.google.com/maps?q=Perfetto+Caffe,+1750+El+Camino+Real+Suite+B,+Grover+Beach,+CA+93433&z=16&output=embed"
+  },
+  "amenities": [
+    {
+      "name": "Covered, enclosed patio",
+      "value": true
+    },
+    {
+      "name": "Dogs welcome on the patio",
+      "value": true
+    },
+    {
+      "name": "Kid-friendly, with toys and books on the patio",
+      "value": true
+    },
+    {
+      "name": "Order ahead for pickup",
+      "value": true
+    },
+    {
+      "name": "Vegetarian options",
+      "value": true
+    },
+    {
+      "name": "Gluten-free bread available",
+      "value": true
+    },
+    {
+      "name": "Non-dairy milk available",
+      "value": true
+    }
+  ],
+  "_visitDetails": "Fill these in once confirmed with Jami. Empty values keep the section hidden.",
+  "parking": "",
+  "accessibility": "",
+  "_analytics": "Set to true after turning on Web Analytics in the Vercel project (Analytics tab). Cookie-free, no banner needed.",
+  "vercelAnalytics": false,
+  "positioning": "The Central Coast's little corner of Italy. Good coffee, good food, familiar faces.",
+  "promise": "Good coffee, good food, familiar faces."
+}

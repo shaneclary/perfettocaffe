@@ -1,0 +1,118 @@
+import { html, esc, openSummary } from '../lib/util.mjs';
+import { status, address, orderButton, menuMap, visitBlock, reviewNudge, seal } from '../lib/components.mjs';
+import { picture, preloadFor } from '../lib/images.mjs';
+
+export default function home(ctx) {
+  const { site, menu, places, map } = ctx;
+  const heroSizes = '(min-width: 960px) 40vw, 100vw';
+  const hero = picture('latte-heart', {
+    alt: 'A latte with a heart poured in the foam, on a weathered wooden table in the morning sun',
+    sizes: heroSizes,
+    eager: true,
+    cls: 'hero-photo',
+  });
+
+  return {
+    path: '/',
+    title: 'Perfetto Caffe | Italian Coffee and Panini in Grover Beach, CA',
+    ogTitle: 'Perfetto Caffe, Grover Beach',
+    description:
+      `Italian espresso, cappuccino, pressed panini and fresh pastries on El Camino Real in Grover Beach, CA. Covered dog-friendly patio. Open ${openSummary(site.hours)}.`,
+    bodyClass: 'home',
+    preloadImage: preloadFor('latte-heart', heroSizes),
+    body: html`
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker" lang="it">Buongiorno.</p>
+      <h1 id="hero-heading">${esc(site.tagline)}.</h1>
+      <p class="hero-lede">Italian espresso, pressed panini and fresh pastries on El Camino Real in Grover Beach, just off Highway 101. Opened by a couple from Milan in 2017 and run by ${esc(site.owners)} since 2023: same name, same Italian espresso, plus a few things of their own.</p>
+      <div class="btn-row">
+        ${orderButton(site)}
+        <a class="btn btn-secondary" href="/menu/">See the menu</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>Today</dt><dd>${status(site, 'status--inline')}</dd></div>
+        <div><dt>Find us</dt><dd>${address(site)}</dd></div>
+        <div><dt>Call</dt><dd><a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a></dd></div>
+      </dl>
+    </div>
+    <div class="hero-media">
+      ${hero}
+      ${seal('hero-seal')}
+    </div>
+  </div>
+</section>
+
+${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
+
+<section class="two-coffees" aria-labelledby="coffees-heading">
+  <div class="wrap">
+    <h2 id="coffees-heading">Two espressos behind one bar</h2>
+    <p class="section-lede">There are two espressos on the counter: an Italian one for the classic Italian drinks, and a local one for everything else.</p>
+    <div class="coffees-grid">
+      <article class="coffee">
+        ${picture('espresso', { alt: 'Two Italian espressos in small glass cups with thick golden crema', sizes: '(min-width: 760px) 22vw, 45vw', cls: 'coffee-photo' })}
+        <div>
+          <h3>Italian coffee</h3>
+          <p>The drinks you'd order at a bar in Milan: espresso, doppio, macchiato singolo or doppio, cappuccino and the Italo-Americano.</p>
+          <p><a href="/journal/italian-coffee/">How to order like you're in Milan</a></p>
+        </div>
+      </article>
+      <article class="coffee">
+        ${picture('latte-rosetta', { alt: 'A latte in a to-go cup with a rosetta poured in the milk', sizes: '(min-width: 760px) 22vw, 45vw', cls: 'coffee-photo' })}
+        <div>
+          <h3>Local coffee</h3>
+          <p>Our local espresso goes into the café favorites: lattes, mochas, caramel macchiatos, red eyes and the charcoal mocha.</p>
+          <p><a href="/menu/#local-coffee">See the local coffee menu</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="story-teaser" aria-labelledby="story-heading">
+  <div class="wrap">
+    <h2 id="story-heading">Three chapters on El Camino Real</h2>
+    <ol class="timeline" role="list">
+      <li>
+        <p class="year">2017</p>
+        <h3>Milan comes to Grover Beach</h3>
+        <p>Laura and Gennaro, a couple from Milan, open 8575 Perfetto Caffe and make everything the traditional way, from the espresso and cappuccino to the panini.</p>
+      </li>
+      <li>
+        <p class="year">2023</p>
+        <h3>New hands, same recipes</h3>
+        <p>On January 6, ${esc(site.owners)} take over. They keep the name, the ingredients and the Italian espresso, and add scones, biscotti and homemade soup.</p>
+      </li>
+      <li>
+        <p class="year">Today</p>
+        <h3>Coffee, art and conversation</h3>
+        <p>Jami's three loves since her days at the Honeymoon Cafe in Pismo. The shop hosts art shows by local artists, and Jami is usually behind the counter.</p>
+      </li>
+    </ol>
+    <p><a class="text-link" href="/our-story/">Read the whole story</a></p>
+  </div>
+</section>
+
+<section class="patio" aria-labelledby="patio-heading">
+  <div class="wrap patio-grid">
+    <div class="patio-copy">
+      <h2 id="patio-heading">Stay a while on the patio</h2>
+      <p>Out back is a covered, enclosed patio with a garden feel and plenty of room, including space for strollers. Reviewers describe it as relaxing and garden-like.</p>
+      <ul class="patio-list" role="list">
+        <li>Covered and enclosed</li>
+        <li>Dogs are welcome on the patio</li>
+        <li>Toys and books for kids, so the grown-ups can finish their coffee</li>
+        <li>Art shows by local artists</li>
+      </ul>
+    </div>
+    ${picture('iced-coffee', { alt: 'Two iced coffees with cream swirling through the ice, on a patio table', sizes: '(min-width: 960px) 38vw, 100vw', cls: 'patio-photo' })}
+  </div>
+</section>
+
+${visitBlock(site, { heading: 'Hours and how to find us' })}
+${reviewNudge(site)}
+`,
+  };
+}
