@@ -36,6 +36,10 @@ const descs = new Map();
 for (const [url, page] of Object.entries(pages)) {
   if (page.redirect) continue;
   const h = page.html;
+  if (url === '/visit/' && (!h.includes('Accessible parking spaces') || !h.includes('restrooms'))) problems.push(`${url}: missing original accessibility details`);
+  if (url === '/menu/' && !h.includes('served with greens, croutons and Italian dressing')) problems.push(`${url}: missing original salad descriptions`);
+  if (url === '/events/' && (!h.includes('August 19, 2023') || h.includes('Dahlia Nitsan'))) problems.push(`${url}: historical event sourcing mismatch`);
+  if (url === '/our-story/' && !h.includes('local-nonprofit-turning-recyclable-donations-into-funds-for-senior-disabled-animals')) problems.push(`${url}: missing community news source`);
   if (url === '/' || url === '/visit/') {
     if (!h.includes('src="/assets/img/IMG_6582.jpeg"') || !h.includes('class="heritage-portrait"') || h.includes('heritage-crop--storefront')) problems.push(`${url}: missing full original storefront portrait or unwanted crop`);
   }

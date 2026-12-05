@@ -19,8 +19,8 @@ const ARTICLES = [
   },
   {
     path: '/journal/grover-beach-morning/',
-    name: 'A morning on the Central Coast, Jami\'s way',
-    blurb: 'Where the owner of Perfetto goes when she isn\'t behind the counter, from Avila Valley Barn to downtown San Luis Obispo.',
+    name: 'A morning on the Central Coast',
+    blurb: 'A few places to explore after coffee, from Avila Valley Barn to downtown San Luis Obispo.',
   },
 ];
 
@@ -147,21 +147,21 @@ export function groverMorning(ctx) {
   const { site } = ctx;
   const path = '/journal/grover-beach-morning/';
   const description =
-    "Perfetto Caffe owner Jami Fisher's favorite Central Coast spots, from Avila Valley Barn and Avila Beach to Pismo Beach and downtown San Luis Obispo.";
+    "Explore the Central Coast from Grover Beach, with stops in Avila Beach and downtown San Luis Obispo.";
   return {
     path,
-    title: "A Central Coast Morning, Jami's Way | Perfetto Caffe, Grover Beach",
-    ogTitle: "A morning on the Central Coast, Jami's way",
+    title: "A Central Coast Morning | Perfetto Caffe, Grover Beach",
+    ogTitle: "A morning on the Central Coast",
     description,
     bodyClass: 'guide',
     ogType: 'article',
     crumbs: [{ name: 'Journal', path: '/journal/' }, { name: "A Central Coast morning", path }],
-    schema: article(site, { path, headline: "A morning on the Central Coast, Jami's way", description, datePublished: '2026-12-05' }),
+    schema: article(site, { path, headline: "A morning on the Central Coast", description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
   <p class="print-kicker"><a href="/journal/">Il giornale · Perfetto journal</a></p>
-  <h1>A morning on the Central Coast, Jami's way</h1>
-  <p class="page-lede">Jami calls herself a beach person who also loves the hills. In a 2023 interview she named the places she'd take a friend who was visiting. Here they are, with a few of our own neighbors added.</p>
+  <h1>A morning on the Central Coast</h1>
+  <p class="page-lede">Start with coffee in Grover Beach, then explore nearby farms, beaches and downtown streets. These are general itinerary ideas, not personal endorsements.</p>
 </div></header>
 <article class="wrap prose-page">
   <section aria-labelledby="start">
@@ -169,11 +169,10 @@ export function groverMorning(ctx) {
     <p>${esc(site.hoursSummary)} Grab a cappuccino and something from the case, or order ahead and pick it up on your way out of town. We're ${esc(site.landmark)}, so you're on the freeway in a minute either way.</p>
   </section>
   <section aria-labelledby="jami-picks">
-    <h2 id="jami-picks">Jami's picks</h2>
+    <h2 id="jami-picks">A few places to explore</h2>
     <dl class="places">
       <div><dt>Avila Valley Barn</dt><dd>A family farm stand in the Avila Valley, about 15 minutes north. Produce, pies and farm animals; good with kids.</dd></div>
       <div><dt>Avila Beach</dt><dd>A small beach town on San Luis Bay with a pier and a walkable waterfront, just past the barn.</dd></div>
-      <div><dt>Hapi Bistro, Pismo Beach</dt><dd>One of Jami's go-to spots in Pismo, a few minutes up the road.</dd></div>
       <div><dt>AJ Spurs</dt><dd>The steakhouse on our own stretch of El Camino Real, for when the morning turns into dinner.</dd></div>
       <div><dt>Downtown San Luis Obispo</dt><dd>About 20 minutes up Highway 101. Walkable shops, creekside paths, and the Thursday night farmers market on Higuera Street.</dd></div>
     </dl>
@@ -182,7 +181,7 @@ export function groverMorning(ctx) {
     <h2 id="also-close">Also close to us</h2>
     <dl class="places">
       <div><dt>The beach at the end of Grand Avenue</dt><dd>Pismo State Beach is a few minutes west of us, straight down Grand Avenue.</dd></div>
-      <div><dt>Pismo Beach Monarch Butterfly Grove</dt><dd>Thousands of monarchs spend the winter in the eucalyptus here, roughly November through February.</dd></div>
+      <div><dt>Pismo Beach Monarch Butterfly Grove</dt><dd>Monarchs may gather here during the winter; numbers and viewing conditions vary by season.</dd></div>
       <div><dt>Oceano Dunes</dt><dd>Miles of open dunes just south of Grover Beach.</dd></div>
     </dl>
   </section>

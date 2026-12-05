@@ -130,7 +130,7 @@ export const visitBlock = (site, { headingLevel = 2, heading = 'Come by' } = {})
       <div class="visit-info">
         ${status(site, 'status--large')}
         ${hoursTable(site)}
-        <p class="visit-note">Online pickup orders close at ${fmtTime(site.orderCutoff)}.</p>
+        <p class="visit-note">Check the pickup menu for current ordering hours.</p>
       </div>
       <div class="visit-where">
         ${address(site)}
@@ -156,6 +156,6 @@ export const visitBlock = (site, { headingLevel = 2, heading = 'Come by' } = {})
 };
 
 export const reviewNudge = (site) => html`<aside class="review-nudge wrap" aria-label="Reviews">
-  <p>Had a good cup? A Google review is the biggest favor you can do a small shop.</p>
+  <p>Visited Perfetto? Share your experience on Google.</p>
   <a class="btn btn-secondary" href="/review/">Leave a review</a>
 </aside>`;

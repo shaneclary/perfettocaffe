@@ -1,10 +1,10 @@
 {
   "_readme": "Transcribed from the SpotOn pickup menu (Dec 2026). price: null means the price depends on size or isn't listed online. tags: v = vegetarian, gfdf = gluten-free and dairy-free. place = id in places.json (pins the item on the Italy map).",
-  "note": "Prices are from our online pickup menu and can change. The pickup page always has today's prices and specials.",
+  "note": "Menu prices and ingredients are provided as a guide and may change. Check the pickup menu for current prices and availability; ask the café about ingredients and allergies.",
   "dietary": [
     "Gluten-free bread is available for $1.80 more.",
     "Non-dairy milk is available. Ask which ones are in today.",
-    "Vegetarian items are marked (v)."
+    "Items marked (v) are vegetarian-marked menu selections; ask about ingredients and cross-contact."
   ],
   "sections": [
     {
@@ -33,7 +33,7 @@
         {
           "id": "macchiato-doppio",
           "name": "Macchiato doppio",
-          "price": 5.0,
+          "price": 5,
           "place": "milano"
         },
         {
@@ -309,19 +309,19 @@
           "id": "tropical-smoothie",
           "name": "Tropical smoothie",
           "desc": "Mango, coconut, strawberry, banana",
-          "price": 9.0
+          "price": 9
         },
         {
           "id": "summer-smoothie",
           "name": "Summer smoothie",
           "desc": "Strawberry, passion fruit, coconut, banana",
-          "price": 9.0
+          "price": 9
         },
         {
           "id": "protein-smoothie",
           "name": "Protein smoothie",
           "desc": "Cocoa, banana, protein, coconut",
-          "price": 9.0
+          "price": 9
         },
         {
           "id": "oj",
@@ -452,7 +452,7 @@
           "id": "venezia-sando",
           "name": "Venezia Sando",
           "desc": "Salame, ham, mozzarella, spinach, tomato, spicy mayo",
-          "price": 14.0,
+          "price": 14,
           "place": "venezia"
         },
         {
@@ -474,31 +474,36 @@
           "id": "siena-salad",
           "name": "Siena Salad",
           "price": 13.65,
-          "place": "toscana"
+          "place": "toscana",
+          "desc": "Bacon, guacamole, cheddar, tomato; served with greens, croutons and Italian dressing (original menu)."
         },
         {
           "id": "caprese-salad",
           "name": "Caprese Salad",
           "price": 13.45,
-          "place": "capri"
+          "place": "capri",
+          "desc": "Fresh mozzarella, tomato, oregano; served with greens, croutons and Italian dressing (original menu)."
         },
         {
           "id": "mediterranean-salad",
           "name": "Mediterranean Salad",
           "price": 13.75,
-          "place": "mediterraneo"
+          "place": "mediterraneo",
+          "desc": "Feta cheese, sun-dried tomatoes, cucumber, tomato; served with greens, croutons and Italian dressing (original menu)."
         },
         {
           "id": "sicilian-salad",
           "name": "Sicilian Salad",
           "price": 14.45,
-          "place": "sicilia"
+          "place": "sicilia",
+          "desc": "Salame, feta cheese, roasted red peppers, tomato, cucumber; served with greens, croutons and Italian dressing (original menu)."
         },
         {
           "id": "lake-como-salad",
           "name": "Lake Como Salad",
           "price": 14.45,
-          "place": "como"
+          "place": "como",
+          "desc": "Prosciutto, guacamole, tomato, provolone, sun-dried tomatoes; served with greens, croutons and Italian dressing (original menu)."
         },
         {
           "id": "minestrone",
@@ -533,12 +538,12 @@
         {
           "id": "chocolate-croissant",
           "name": "Chocolate croissant",
-          "price": 5.0
+          "price": 5
         },
         {
           "id": "almond-croissant",
           "name": "Almond croissant",
-          "price": 5.0
+          "price": 5
         },
         {
           "id": "ham-cheese-croissant",
@@ -561,7 +566,7 @@
         {
           "id": "scone",
           "name": "Scone",
-          "price": 4.0
+          "price": 4
         },
         {
           "id": "blueberry-muffin",
@@ -586,18 +591,18 @@
         {
           "id": "brownie",
           "name": "Brownie",
-          "price": 5.0
+          "price": 5
         },
         {
           "id": "chocolate-chip-shooters",
           "name": "Chocolate chip shooters",
-          "price": 4.0
+          "price": 4
         },
         {
           "id": "pb-cookie",
           "name": "Peanut butter cookie",
           "desc": "Gluten-free and dairy-free",
-          "price": 3.0,
+          "price": 3,
           "tags": [
             "gfdf"
           ]
