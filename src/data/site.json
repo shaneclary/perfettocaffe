@@ -7,7 +7,7 @@
     "Perfetto Cafe",
     "Perfetto Caffe Grover Beach"
   ],
-  "url": "https://perfettocaffe.com",
+  "url": "https://perfettocaffe.vercel.app",
   "tagline": "The Central Coast's little corner of Italy",
   "description": "Perfetto Caffe is the Central Coast's little corner of Italy: a small caffè on El Camino Real in Grover Beach, California, just off Highway 101, serving Italian and local espresso, pressed panini, sandos, salads and fresh pastries on a covered, dog-friendly patio. Opened by a couple from Milan in 2017 and owned by Jami and Brian Fisher since 2023.",
   "phone": "+18059947112",
@@ -96,7 +96,7 @@
     "googleReview": "https://www.google.com/maps/search/?api=1&query=Perfetto+Caffe%2C+1750+El+Camino+Real+Suite+B%2C+Grover+Beach%2C+CA+93433",
     "directions": "https://www.google.com/maps/dir/?api=1&destination=Perfetto+Caffe%2C+1750+El+Camino+Real+Suite+B%2C+Grover+Beach%2C+CA+93433",
     "appleMaps": "https://maps.apple.com/?q=Perfetto+Caffe&address=1750+El+Camino+Real+Suite+B,+Grover+Beach,+CA+93433&ll=35.1294804,-120.6083431",
-    "mapEmbed": "https://www.google.com/maps?q=Perfetto+Caffe,+1750+El+Camino+Real+Suite+B,+Grover+Beach,+CA+93433&z=16&output=embed"
+    "mapEmbed": "https://www.google.com/maps?q=Perfetto%20Caffe%2C%201750%20El%20Camino%20Real%20Suite%20B%2C%20Grover%20Beach%2C%20CA%2093433%2C%20USA&z=17&output=embed&hl=en"
   },
   "amenities": [
     {

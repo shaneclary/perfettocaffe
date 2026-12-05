@@ -96,9 +96,9 @@ export function menuMap({ map, places, menu, variant = 'full', headingLevel = 2,
         (p) => html`<li id="${id}-${p.id}" data-place="${p.id}">
         <${Hs} class="map-place"><span lang="it">${esc(p.italian)}</span>${p.italian !== p.name ? html` <span class="map-place-en">${esc(p.name)}</span>` : ''}</${Hs}>
         <ul class="map-items" role="list">${itemsByPlace[p.id].map(
-          (it) => html`<li><a href="/menu/#${it.section}">${esc(it.name)}</a>${it.price ? html` <span class="price">${money(it.price)}</span>` : ''}</li>`,
+          (it) => html`<li><a href="/menu/#item-${it.id}">${esc(it.name)}</a>${it.price != null ? html` <span class="price">${money(it.price)}</span>` : html` <a class="price" href="/order/">Pickup pricing</a>`}${it.desc ? html`<span class="map-item-description">${esc(it.desc)}</span>` : ""}</li>`,
         )}</ul>
-        ${variant === 'full' ? html`<p class="map-about">${esc(p.about)}</p>` : ''}
+        <p class="map-about">${esc(p.about)}</p><a class="map-order" href="/order/">Order pickup</a>
       </li>`,
       )}
   </ol>`;
@@ -106,11 +106,12 @@ export function menuMap({ map, places, menu, variant = 'full', headingLevel = 2,
   return html`<section class="menu-map menu-map--${variant}" id="${id}" aria-labelledby="${id}-heading">
     <div class="wrap menu-map-grid">
       <div class="menu-map-intro">
-        <${H} id="${id}-heading">A menu you can trace down the boot</${H}>
-        <p>Most of our panini, sandos, salads and signature drinks are named for a place in Italy. Here's where each one comes from, north to south.</p>
+        <${H} id="${id}-heading">Taste your way through Italy</${H}>
+        <p>Many of our dishes and drinks are named for places in Italy. Explore the destinations that inspired their names, rather than a claim about where each recipe originated.</p>
       </div>
       <figure class="menu-map-figure">${svg}</figure>
       <div class="menu-map-places">
+        <div class="map-picker" hidden><label for="${id}-select">Choose an Italian destination</label><select id="${id}-select">${places.filter(p => itemsByPlace[p.id]).map(p => html`<option value="${esc(p.id)}">${esc(p.italian)}</option>`)}</select></div>
         ${list}
         <p class="map-home">And one from home: the <a href="/menu/#breakfast-panini">Surfer's Panini</a>, for the beach down the road.</p>
       </div>
@@ -141,13 +142,15 @@ export const visitBlock = (site, { headingLevel = 2, heading = 'Come by' } = {})
         </div>
         <p class="visit-alt"><a href="${esc(site.links.appleMaps)}" rel="noopener">Open in Apple Maps</a></p>
       </div>
-      <div class="map-embed" data-map-embed data-src="${esc(site.links.mapEmbed)}">
-        <button type="button" class="map-embed-btn" data-map-load>
-          <span class="map-embed-title">Show the map</span>
-          <span class="map-embed-sub">Loads Google Maps</span>
-        </button>
-        <noscript><a href="${esc(site.links.googleMaps)}">View Perfetto Caffe on Google Maps</a></noscript>
-      </div>
+      <figure class="location-map">
+        <div class="map-embed">
+          <iframe src="${esc(site.links.mapEmbed)}" title="Google Maps — Perfetto Caffe, 1750 El Camino Real, Suite B, Grover Beach" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <figcaption class="location-map-caption">
+          <a href="${esc(site.links.googleMaps)}" rel="noopener">View larger map in Google Maps</a>
+          <span>1750 El Camino Real, Suite B · Grover Beach</span>
+        </figcaption>
+      </figure>
     </div>
   </section>`;
 };

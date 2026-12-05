@@ -32,9 +32,16 @@ function menuSchema(site, menu) {
 
 export default function menuPage(ctx) {
   const { site, menu, places, map } = ctx;
-  const sectionNav = html`<nav class="menu-nav" aria-label="Menu sections">
-    <ul role="list">${menu.sections.map((s) => html`<li><a href="#${s.id}">${esc(s.name)}</a></li>`)}<li><a href="#extras">Add-ons and flavors</a></li><li><a href="#menu-map">The map</a></li></ul>
-  </nav>`;
+  const groups = [
+    { name: 'Coffee & drinks', id: 'italian-coffee' },
+    { name: 'Breakfast', id: 'breakfast-panini' },
+    { name: 'Lunch', id: 'panini' },
+    { name: 'Pastries & more', id: 'bakery' },
+  ];
+  const sectionNav = html`<nav class="menu-nav" aria-label="Menu categories">
+    <ul role="list">${groups.map(g => html`<li><a href="#${g.id}">${esc(g.name)}</a></li>`)}<li><a href="#beans">Take home</a></li><li><a href="#menu-map">Italy map</a></li></ul>
+  </nav>
+  <details class="menu-subnav"><summary>All menu sections</summary><ul role="list">${menu.sections.map(s => html`<li><a href="#${s.id}">${esc(s.name)}</a></li>`)}<li><a href="#extras">Add-ons and flavors</a></li></ul></details>`;
 
   const sections = menu.sections.map(
     (s) => html`<section class="menu-section" id="${s.id}" aria-labelledby="${s.id}-h">
@@ -42,10 +49,10 @@ export default function menuPage(ctx) {
       ${s.intro || unpriced(s) ? html`<p class="menu-section-intro">${esc([s.intro, unpriced(s) ? 'Prices for these are on our pickup menu.' : ''].filter(Boolean).join(' '))}</p>` : ''}
       <ul class="menu-items" role="list">
         ${s.items.map(
-          (it) => html`<li class="menu-item" id="item-${it.id}" data-tags="${(it.tags || []).join(' ')}">
+          (it) => html`<li class="menu-item" id="item-${it.id}" data-tags="${esc((it.tags || []).join(' '))}" data-name="${esc(it.name)}" data-description="${esc(it.desc || '')}">
             <p class="menu-line"><span class="menu-name">${esc(it.name)}${(it.tags || []).map(
               (t) => html` <abbr class="menu-tag" title="${TAG_LABEL[t]}">${TAG_MARK[t]}</abbr>`,
-            )}</span>${it.price ? html`<span class="menu-leader" aria-hidden="true"></span><span class="price">${money(it.price)}</span>` : ''}</p>
+            )}</span>${it.price != null ? html`<span class="menu-leader" aria-hidden="true"></span><span class="price">${money(it.price)}</span>` : html`<a class="menu-price-note" href="/order/">Pickup pricing</a>`}</p>
             ${it.desc ? html`<p class="menu-desc">${esc(it.desc)}</p>` : ''}
           </li>`,
         )}

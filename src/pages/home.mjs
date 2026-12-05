@@ -8,7 +8,7 @@ export default function home(ctx) {
   const categories = menu.discover.categories;
   const allItems = menu.sections.flatMap((s) => s.items);
   const featured = menu.discover.featured.map((id) => allItems.find((i) => i.id === id)).filter(Boolean);
-  const heroSizes = '(min-width: 960px) 40vw, 100vw';
+  const heroSizes = '(min-width: 960px) 48vw, 100vw';
   const hero = picture('latte-heart', {
     alt: 'A latte with a heart poured in the foam, on a weathered wooden table in the morning sun',
     sizes: heroSizes,
@@ -28,9 +28,9 @@ export default function home(ctx) {
 <section class="hero" aria-labelledby="hero-heading">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker" lang="it">Buongiorno.</p>
-      <h1 id="hero-heading">${esc(site.tagline)}.</h1>
-      <p class="hero-lede">Italian espresso, pressed panini and fresh pastries on El Camino Real in Grover Beach, just off Highway 101. Opened by a couple from Milan in 2017 and run by ${esc(site.owners)} since 2023: same name, same Italian espresso, plus a few things of their own.</p>
+      <p class="hero-kicker">Grover Beach · Est. ${esc(site.founded)}</p>
+      <h1 id="hero-heading">A little Italy.<br>Close to home.</h1>
+      <p class="hero-lede">Italian espresso, pressed panini, fresh pastries and familiar faces. Your neighborhood caffè, just off Highway 101.</p>
       <div class="btn-row">
         ${orderButton(site)}
         <a class="btn btn-secondary" href="/menu/">See the menu</a>
@@ -53,8 +53,9 @@ export default function home(ctx) {
     <h2 id="discover-heading">Find your favorite</h2>
     <p class="section-lede">A quick espresso, a leisurely breakfast or lunch on the patio.</p>
     <div class="discover-grid">
-      ${categories.map((c) => html`<a class="discover-card" href="/menu/#${c.id}">
-        <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span>
+      ${categories.map((c, i) => html`<a class="discover-card" href="/menu/#${c.id}">
+        ${c.id === "italian-coffee" ? picture("espresso", { alt: "Italian espresso in glass cups", sizes: "(min-width: 960px) 24vw, 45vw", cls: "discover-image" }) : ""}
+        <div class="discover-content">${c.id !== "italian-coffee" ? html`<span class="discover-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>` : ""}<h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span></div>
       </a>`)}
     </div>
     <h3 class="featured-heading">A few things to try</h3>
@@ -68,8 +69,6 @@ export default function home(ctx) {
     <div class="btn-row"><a class="btn btn-secondary" href="/menu/">Explore the full menu</a>${orderButton(site)}</div>
   </div>
 </section>
-
-${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
 
 <section class="two-coffees" aria-labelledby="coffees-heading">
   <div class="wrap">
@@ -96,9 +95,11 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
   </div>
 </section>
 
+${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
+
 <section class="story-teaser" aria-labelledby="story-heading">
   <div class="wrap">
-    <h2 id="story-heading">Three chapters on El Camino Real</h2>
+    <h2 id="story-heading">Good coffee. Familiar faces.</h2>
     <ol class="timeline" role="list">
       <li>
         <p class="year">2017</p>
