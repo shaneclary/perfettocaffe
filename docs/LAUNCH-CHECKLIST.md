@@ -1,6 +1,6 @@
 # Perfetto Caffe: launch and local SEO checklist
 
-The site is ready to deploy. Most of the local search gains come from the steps **off** the site, so this file covers both. Each step says who does it and how to tell it's done.
+The site deploys from `main` to the Vercel project `perfettocaffe`. Most of the local search gains come from the steps **off** the site, so this file covers both. Each step says who does it and how to tell it's done. For the phased plan from the Strategic Platform Blueprint, see [`ROADMAP.md`](ROADMAP.md).
 
 ## Where Perfetto stands today (found Dec 4, 2026)
 
@@ -17,24 +17,24 @@ The site is ready to deploy. Most of the local search gains come from the steps 
 Change anything she corrects in `src/data/site.json` or `src/data/menu.json`, then run `npm run check`.
 
 - [ ] **Hours:** confirm Wed–Sun, 7 AM–2 PM, closed Mon–Tue. Ask whether online orders still stop at 1:45.
-- [ ] **Ordering:** confirm the SpotOn pickup link is the current one. Is the DoorDash storefront still active? (If yes, set `showDelivery: true`.)
+- [ ] **Ordering:** confirm the SpotOn pickup link is the current one, and that SpotOn is the in-store POS. The DoorDash delivery link is on, because the listing was active in Dec 2026. Is Uber Eats still live? If so, set `showUberEats: true`.
 - [ ] **Email:** is `jdogg3654@gmail.com` the right public email? Offer her `hello@perfettocaffe.com` once the domain is live.
 - [ ] **Patio:** confirm dogs are welcome and the kids' toys and books are still there.
 - [ ] **Non-dairy milks:** which ones? (The site currently just says "ask".)
 - [ ] **Coffee:** who roasts the local espresso, and which brand is the Italian espresso? A 2020 photo shows Caffè Vergnano 1882 glasses. Naming a local roaster gives a real local link and entity.
 - [ ] **The 85 and 75:** what do the numbers mean? If Laura and Gennaro had a reason, it belongs on the story page.
 - [ ] **Photos:** OK to use the five drink photos from the old site? Then book 30 minutes to shoot the patio, the counter, a panino being pressed, the pastry case, and Jami. These are the single biggest visual upgrade.
-- [ ] **FAQ gaps worth answering:** parking, Wi-Fi, wheelchair access, and whether they do catering or pastry trays.
+- [ ] **Parking and accessibility:** fill in `parking` and `accessibility` in `site.json` and those sections appear on the Visit page. Also find out about Wi-Fi, and whether they do catering or pastry trays.
 - [ ] **Credit line:** does she want "Website by …" in the footer? (Not added.)
 
 ## 2. Go live (Shane)
 
-- [ ] Merge the PR, then import `shaneclary/perfettocaffe` into Vercel. The `vercel.json` has the settings already (no framework, build `node build.mjs`, output `dist`). **Done when** the `*.vercel.app` URL shows the site.
+- [x] The repo is connected to the Vercel project `perfettocaffe`, and pushes to `main` deploy. The `*.vercel.app` URLs sit behind Vercel's team login, so the public sees nothing until the custom domain is added.
 - [ ] Find out who controls the DNS for perfettocaffe.com. Point the apex and `www` to Vercel, with `www` redirecting to the apex. **Done when** https://perfettocaffe.com loads the new site with a valid certificate.
 - [ ] Redirect `8575perfettocaffe.com` to `https://perfettocaffe.com`. It's mapped to WordPress.com: either change its DNS, or use WordPress.com's site redirect. **Done when** the old URL lands on the new home page.
 - [ ] Google Search Console: verify the domain through DNS and submit `https://perfettocaffe.com/sitemap.xml`. **Done when** the sitemap shows "Success" with 9 pages.
 - [ ] Bing Webmaster Tools: import from Search Console.
-- [ ] Optional: turn on Vercel Web Analytics, which uses no cookies.
+- [ ] Turn on Web Analytics in the Vercel project (Analytics tab), then set `vercelAnalytics: true` in `site.json` and push. It uses no cookies, so no consent banner is needed.
 
 ## 3. Google Business Profile (Jami, or Shane as a manager): the biggest single lever
 

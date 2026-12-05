@@ -29,10 +29,13 @@ ${visitBlock(site, { heading: 'Open hours', headingLevel: 2 })}
       <li><strong>From San Luis Obispo</strong> about 20 minutes down Highway 101</li>
     </ul>
   </section>
+  ${site.parking ? html`<section aria-labelledby="parking"><h2 id="parking">Parking</h2><p>${esc(site.parking)}</p></section>` : ''}
+  ${site.accessibility ? html`<section aria-labelledby="access"><h2 id="access">Accessibility</h2><p>${esc(site.accessibility)}</p></section>` : ''}
   <section aria-labelledby="order-ahead">
     <h2 id="order-ahead">Skip the wait</h2>
     <p>Order ahead online and pick it up when it's ready. Online orders run until ${fmtTime(site.orderCutoff)}, fifteen minutes before close.</p>
     <p><a class="btn btn-primary" href="/order/">Order for pickup</a></p>
+    ${site.links.showDelivery ? html`<p>Staying in? Delivery is available through <a href="${esc(site.links.orderDelivery)}" rel="noopener">DoorDash</a>${site.links.showUberEats ? html` and <a href="${esc(site.links.uberEats)}" rel="noopener">Uber Eats</a>` : ''}.</p>` : ''}
   </section>
   <section aria-labelledby="good-to-know">
     <h2 id="good-to-know">Good to know</h2>

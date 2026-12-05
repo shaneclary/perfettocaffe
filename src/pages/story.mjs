@@ -52,7 +52,7 @@ export default function story(ctx) {
     <p class="year">Today</p>
     <h2 id="ch3">Coffee, art and conversation</h2>
     <p>Jami makes art herself, with stencils, charcoal and refinished furniture, and the caffè doubles as a small gallery: Perfetto hosts art shows for local artists, and the covered patio out back makes room for regulars, kids and dogs.</p>
-    <p>If you want to know where she goes when she isn't behind the counter, she shared her favorites: <a href="/guides/grover-beach-morning/">a morning on the Central Coast, Jami's way</a>.</p>
+    <p>If you want to know where she goes when she isn't behind the counter, she shared her favorites: <a href="/journal/grover-beach-morning/">a morning on the Central Coast, Jami's way</a>.</p>
   </section>
 
   <aside class="press" aria-labelledby="press-h">

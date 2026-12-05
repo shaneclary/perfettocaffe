@@ -25,8 +25,8 @@ export default function home(ctx) {
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-kicker" lang="it">Buongiorno.</p>
-      <h1 id="hero-heading">Italian espresso and pressed panini, right off El Camino Real.</h1>
-      <p class="hero-lede">A small caffè in Grover Beach, opened by a couple from Milan in 2017 and run by ${esc(site.owners)} since 2023. Same name, same Italian espresso, plus a few things of their own.</p>
+      <h1 id="hero-heading">${esc(site.tagline)}.</h1>
+      <p class="hero-lede">Italian espresso, pressed panini and fresh pastries on El Camino Real in Grover Beach, just off Highway 101. Opened by a couple from Milan in 2017 and run by ${esc(site.owners)} since 2023: same name, same Italian espresso, plus a few things of their own.</p>
       <div class="btn-row">
         ${orderButton(site)}
         <a class="btn btn-secondary" href="/menu/">See the menu</a>
@@ -56,7 +56,7 @@ ${menuMap({ map, places, menu, variant: 'compact', id: 'home-map' })}
         <div>
           <h3>Italian coffee</h3>
           <p>The drinks you'd order at a bar in Milan: espresso, doppio, macchiato singolo or doppio, cappuccino and the Italo-Americano.</p>
-          <p><a href="/guides/italian-coffee/">How to order like you're in Milan</a></p>
+          <p><a href="/journal/italian-coffee/">How to order like you're in Milan</a></p>
         </div>
       </article>
       <article class="coffee">

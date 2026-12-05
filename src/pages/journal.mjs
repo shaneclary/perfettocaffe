@@ -1,14 +1,24 @@
-import { html, esc } from '../lib/util.mjs';
+import { html, esc, money, fmtTime } from '../lib/util.mjs';
 import { orderButton } from '../lib/components.mjs';
 
-const GUIDES = [
+const ARTICLES = [
   {
-    path: '/guides/italian-coffee/',
+    path: '/journal/italian-coffee/',
     name: 'How to order Italian coffee',
     blurb: 'Espresso, doppio, macchiato, cappuccino and shakerato, explained three ways: quick, everyday, or barista-level.',
   },
   {
-    path: '/guides/grover-beach-morning/',
+    path: '/journal/panini-the-italian-way/',
+    name: 'Panini, the Italian way',
+    blurb: 'Panino or panini, pressed or not, and where the prosciutto, pecorino, grana and pesto in ours come from.',
+  },
+  {
+    path: '/journal/highway-101-coffee-stop/',
+    name: 'A Highway 101 coffee stop in Grover Beach',
+    blurb: 'Road-tripping the coast or heading to the dunes? How to get in, get fed and get back on the freeway.',
+  },
+  {
+    path: '/journal/grover-beach-morning/',
     name: 'A morning on the Central Coast, Jami\'s way',
     blurb: 'Where the owner of Perfetto goes when she isn\'t behind the counter, from Avila Valley Barn to downtown San Luis Obispo.',
   },
@@ -27,23 +37,23 @@ const article = (site, { path, headline, description, datePublished }) => ({
   image: `${site.url}/assets/img/og-default.jpg`,
 });
 
-export function guidesIndex(ctx) {
+export function journalIndex(ctx) {
   return {
-    path: '/guides/',
-    title: 'Coffee Guides | Perfetto Caffe, Grover Beach',
-    ogTitle: 'Guides from Perfetto Caffe',
-    description: 'Short guides from Perfetto Caffe: how to order Italian coffee, and how the owner spends a morning on the Central Coast.',
-    bodyClass: 'guides',
+    path: '/journal/',
+    title: 'Journal | Perfetto Caffe, Grover Beach',
+    ogTitle: 'The Perfetto Caffe journal',
+    description: 'Notes from the counter at Perfetto Caffe: ordering Italian coffee, panini the Italian way, a Highway 101 coffee stop, and a Central Coast morning.',
+    bodyClass: 'journal',
     pageType: 'CollectionPage',
-    crumbs: [{ name: 'Guides', path: '/guides/' }],
+    crumbs: [{ name: 'Journal', path: '/journal/' }],
     body: html`
 <header class="page-head"><div class="wrap">
-  <h1>Guides</h1>
-  <p class="page-lede">Things we explain across the counter a lot, written down.</p>
+  <h1>Journal</h1>
+  <p class="page-lede">Things we explain across the counter a lot, written down, plus a few ways to spend the rest of your morning.</p>
 </div></header>
 <div class="wrap prose-page">
   <ul class="guide-list" role="list">
-    ${GUIDES.map((g) => html`<li><h2><a href="${g.path}">${esc(g.name)}</a></h2><p>${esc(g.blurb)}</p></li>`)}
+    ${ARTICLES.map((g) => html`<li><h2><a href="${g.path}">${esc(g.name)}</a></h2><p>${esc(g.blurb)}</p></li>`)}
   </ul>
 </div>`,
   };
@@ -55,7 +65,7 @@ export function guidesIndex(ctx) {
 // ---------------------------------------------------------------------------
 export function italianCoffee(ctx) {
   const { site } = ctx;
-  const path = '/guides/italian-coffee/';
+  const path = '/journal/italian-coffee/';
   const description =
     'What espresso, macchiato, cappuccino and shakerato mean in Italy, how they differ from American drinks, and what to order at Perfetto Caffe in Grover Beach.';
   return {
@@ -65,7 +75,7 @@ export function italianCoffee(ctx) {
     description,
     bodyClass: 'guide',
     ogType: 'article',
-    crumbs: [{ name: 'Guides', path: '/guides/' }, { name: 'How to order Italian coffee', path }],
+    crumbs: [{ name: 'Journal', path: '/journal/' }, { name: 'How to order Italian coffee', path }],
     schema: article(site, { path, headline: 'How to order Italian coffee', description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
@@ -134,7 +144,7 @@ export function italianCoffee(ctx) {
 
 export function groverMorning(ctx) {
   const { site } = ctx;
-  const path = '/guides/grover-beach-morning/';
+  const path = '/journal/grover-beach-morning/';
   const description =
     "Perfetto Caffe owner Jami Fisher's favorite Central Coast spots, from Avila Valley Barn and Avila Beach to Pismo Beach and downtown San Luis Obispo.";
   return {
@@ -144,7 +154,7 @@ export function groverMorning(ctx) {
     description,
     bodyClass: 'guide',
     ogType: 'article',
-    crumbs: [{ name: 'Guides', path: '/guides/' }, { name: "A Central Coast morning", path }],
+    crumbs: [{ name: 'Journal', path: '/journal/' }, { name: "A Central Coast morning", path }],
     schema: article(site, { path, headline: "A morning on the Central Coast, Jami's way", description, datePublished: '2026-12-05' }),
     body: html`
 <header class="page-head"><div class="wrap">
@@ -176,6 +186,125 @@ export function groverMorning(ctx) {
   </section>
   <aside class="guide-cta">
     <p>Coffee first.</p>
+    <div class="btn-row">${orderButton(site)}<a class="btn btn-secondary" href="/visit/">Hours and directions</a></div>
+  </aside>
+</article>`,
+  };
+}
+
+// Look up a menu item by id so prices in articles always match the menu.
+const itemById = (menu, id) => menu.sections.flatMap((s) => s.items).find((i) => i.id === id);
+const priced = (menu, id) => {
+  const it = itemById(menu, id);
+  return it ? `${it.name}${it.price ? ` (${money(it.price)})` : ''}` : id;
+};
+const addOn = (menu, name) => money(menu.addOns.items.find(([n]) => n === name)?.[1]);
+
+export function panini(ctx) {
+  const { site, menu } = ctx;
+  const path = '/journal/panini-the-italian-way/';
+  const description =
+    'Panino or panini? What makes a pressed sandwich Italian, and where the prosciutto, pecorino, grana, provolone and pesto in our Grover Beach panini come from.';
+  return {
+    path,
+    title: 'Panini, the Italian Way | Perfetto Caffe, Grover Beach',
+    ogTitle: 'Panini, the Italian way',
+    description,
+    bodyClass: 'guide',
+    ogType: 'article',
+    crumbs: [{ name: 'Journal', path: '/journal/' }, { name: 'Panini, the Italian way', path }],
+    schema: article(site, { path, headline: 'Panini, the Italian way', description, datePublished: '2026-12-05' }),
+    body: html`
+<header class="page-head"><div class="wrap">
+  <h1>Panini, the Italian way</h1>
+  <p class="page-lede">A short field guide to the sandwiches on our menu: what the word means, how we make them, and where the ingredients come from.</p>
+</div></header>
+<article class="wrap prose-page">
+  <section aria-labelledby="word">
+    <h2 id="word">One panino, two panini</h2>
+    <p>In Italian, <span lang="it">panino</span> means a small bread roll, and by extension a sandwich made with one. <span lang="it">Panini</span> is the plural. Order "a panini" in Milan and you've technically asked for "a sandwiches", which nobody will mind.</p>
+    <p>An Italian bar sandwich is usually simple: two or three good ingredients on a roll, sometimes warmed on a hot press. The pressed, grill-marked sandwich Americans call a panini grew out of that habit.</p>
+  </section>
+  <section aria-labelledby="ours">
+    <h2 id="ours">How we make ours</h2>
+    <ul>
+      <li><strong>Panini</strong> are pressed on sourdough, like the ${esc(priced(menu, 'cinque-terre-panini'))} or the five-cheese ${esc(priced(menu, 'roma-panini'))}.</li>
+      <li><strong>Sandos</strong> go on a toasted French roll, which is closer to the roll-style panino you'd find in Italy. Try the ${esc(priced(menu, 'crudo-sando'))}.</li>
+      <li><strong>Breakfast</strong> versions start with a two-egg omelette, like the ${esc(priced(menu, 'surfers-panini'))}.</li>
+    </ul>
+    <p>Add an egg to anything for ${addOn(menu, 'Egg')}, or swap in gluten-free bread for ${addOn(menu, 'Gluten-free bread')} more.</p>
+  </section>
+  <section aria-labelledby="ingredients">
+    <h2 id="ingredients">Where the ingredients come from</h2>
+    <dl class="glossary">
+      <div><dt lang="it">Prosciutto crudo</dt><dd>Dry-cured ham, aged for months. Parma's is the best known. It's in the Crudo Sando and the Cinque Terre Panini.</dd></div>
+      <div><dt lang="it">Salame</dt><dd>Cured, seasoned pork sausage, sliced thin. Every region has its own. It's in the Tuscany Panini, the Venezia Sando and the Italian Sando.</dd></div>
+      <div><dt lang="it">Pecorino romano</dt><dd>A sharp, salty sheep's-milk cheese named for Rome, and one of the five cheeses in the Roma Panini.</dd></div>
+      <div><dt lang="it">Grana</dt><dd>The family of hard, aged cheeses with a grainy texture, which is what <span lang="it">grana</span> means. Grana Padano and Parmigiano Reggiano are the famous ones.</dd></div>
+      <div><dt lang="it">Provolone</dt><dd>A stretched-curd cheese from southern Italy, now also made in the Po Valley. It melts well under the press.</dd></div>
+      <div><dt lang="it">Pesto</dt><dd>Basil, pine nuts, garlic, olive oil and hard cheese, from Genoa on the Ligurian coast. It's on the Mozzarella Sando.</dd></div>
+      <div><dt lang="it">Rucola</dt><dd>Arugula: peppery, green, and on many of our sandwiches.</dd></div>
+    </dl>
+    <p>Most of these sandwiches are named for a place in Italy. <a href="/menu/#menu-map">See them on the map</a>.</p>
+  </section>
+  <aside class="guide-cta">
+    <p>Hungry now?</p>
+    <div class="btn-row">${orderButton(site)}<a class="btn btn-secondary" href="/menu/#panini">See the panini</a></div>
+  </aside>
+</article>`,
+  };
+}
+
+export function highway101(ctx) {
+  const { site, menu } = ctx;
+  const path = '/journal/highway-101-coffee-stop/';
+  const description =
+    'Driving Highway 101 or heading to Pismo Beach or the Oceano Dunes? Perfetto Caffe in Grover Beach is just off the freeway, with pickup ordering and a dog patio.';
+  return {
+    path,
+    title: 'A Highway 101 Coffee Stop in Grover Beach | Perfetto Caffe',
+    ogTitle: 'A Highway 101 coffee stop in Grover Beach',
+    description,
+    bodyClass: 'guide',
+    ogType: 'article',
+    crumbs: [{ name: 'Journal', path: '/journal/' }, { name: 'A Highway 101 coffee stop', path }],
+    schema: article(site, { path, headline: 'A Highway 101 coffee stop in Grover Beach', description, datePublished: '2026-12-05' }),
+    body: html`
+<header class="page-head"><div class="wrap">
+  <h1>A Highway 101 coffee stop in Grover Beach</h1>
+  <p class="page-lede">For road trips up and down the coast, a morning at the dunes, or a beach day in Pismo: real espresso and a hot panino, a couple of minutes off the freeway.</p>
+</div></header>
+<article class="wrap prose-page">
+  <section aria-labelledby="where">
+    <h2 id="where">Where we are</h2>
+    <p>Perfetto is ${esc(site.landmark)}, at ${esc(site.address.street)}. It's about 20 minutes south of San Luis Obispo and roughly an hour and a half north of Santa Barbara.</p>
+    <p><a class="btn btn-primary" href="${esc(site.links.directions)}" rel="noopener">Get directions</a></p>
+  </section>
+  <section aria-labelledby="ahead">
+    <h2 id="ahead">Order from the passenger seat</h2>
+    <p>${esc(site.hoursSummary)} Online pickup orders run until ${fmtTime(site.orderCutoff)}, so whoever isn't driving can order on the way and skip the wait at the counter.</p>
+    <p><a href="/order/">Order for pickup</a></p>
+  </section>
+  <section aria-labelledby="travels">
+    <h2 id="travels">What travels well</h2>
+    <ul>
+      <li>A breakfast panino pressed on sourdough, like the ${esc(priced(menu, 'classic-panini'))}.</li>
+      <li>A sando on a toasted French roll, easy to eat on the road.</li>
+      <li>Croissants, scones and muffins from the case for later.</li>
+      <li>An ${esc(priced(menu, 'iced-shakerato'))} for the warm stretch of the drive.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="dog">
+    <h2 id="dog">Stretch your legs, and the dog's</h2>
+    <p>The covered patio out back is enclosed and dogs are welcome there, which makes it an easy rest stop for everyone in the car.</p>
+  </section>
+  <section aria-labelledby="dunes">
+    <h2 id="dunes">Breakfast before the dunes or the beach</h2>
+    <p>Pismo State Beach is a few minutes west of us down Grand Avenue, and the Oceano Dunes start just south of town. We open at ${fmtTime(site.hours.find((d) => !d.closed).opens)} on the days we're open, early enough to pick up breakfast on the way.</p>
+    <p>From November through February, the monarch butterflies at the Pismo Beach Monarch Butterfly Grove are worth a short detour too.</p>
+  </section>
+  <aside class="guide-cta">
+    <p>See you off the 101.</p>
     <div class="btn-row">${orderButton(site)}<a class="btn btn-secondary" href="/visit/">Hours and directions</a></div>
   </aside>
 </article>`,

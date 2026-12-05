@@ -4,6 +4,63 @@
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/menu-2",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/menu-2/",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/visit/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/visit/",
+      "permanent": true
+    },
+    {
+      "source": "/story",
+      "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/story/",
+      "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/journal/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/",
+      "destination": "/journal/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "/journal/:slug*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",

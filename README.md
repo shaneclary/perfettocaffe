@@ -28,11 +28,11 @@ Node 20 or newer. Nothing to install.
 
 ## Deploy (Vercel)
 
-Import the repo into Vercel. The settings are in `vercel.json` (no framework, build `node build.mjs`, output `dist`). Then point perfettocaffe.com at the project. The full go-live and local SEO steps are in [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md).
+The repo is connected to the Vercel project `perfettocaffe`, and every push to `main` deploys. The settings are in `vercel.json`: no framework, build `node build.mjs`, output `dist`, plus a redirect map. The redirects send the old WordPress paths (`/menu-2`, `/about`, `/contact`) and the blueprint's route names (`/story`, `/guides`) to the new pages. The full go-live and local SEO steps are in [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md).
 
 ## What's in it
 
-- **Pages:** home, `/menu/`, `/our-story/`, `/visit/`, `/events/`, `/faq/`, `/guides/` with an Italian coffee guide (Quick, Everyday and Barista reading levels) and a Central Coast morning guide built from Jami's own picks.
+- **Pages:** home, `/menu/`, `/our-story/`, `/visit/`, `/events/`, `/faq/`, and `/journal/`. The journal has four articles: how to order Italian coffee (Quick, Everyday and Barista reading levels), panini the Italian way, a Highway 101 coffee stop, and a Central Coast morning built from Jami's own picks.
 - **Short links:** `/order/` goes to SpotOn pickup and `/review/` goes to the Google review form. Both are set in `site.json` and are safe to print on QR cards (see `docs/print/`).
 - **Local SEO:**
   - `CafeOrCoffeeShop` structured data on every page (hours, geo, area served, amenities, order action), plus `Menu`, `FAQPage`, `Article`, `Event` and breadcrumbs where they apply.
@@ -41,11 +41,15 @@ Import the repo into Vercel. The settings are in `vercel.json` (no framework, bu
 - **Open/closed status:** worked out in the visitor's browser in Pacific time, and respects one-off `closures`.
 - **Performance:** self-hosted fonts, responsive WebP images with fixed dimensions, a map that loads only on click, and no third-party scripts. Lighthouse scores 100 in all four categories on home, menu and story.
 
+## Roadmap
+
+[`docs/ROADMAP.md`](docs/ROADMAP.md) maps the Strategic Platform Blueprint's eight engines and five phases to what's built and what's waiting on the owners.
+
 ## Design notes
 
 - **Type:** Bodoni Moda for headings, a revival of the type Giambattista Bodoni cut in Parma, matching the hatched 85/75 numerals in the original logo. Archivo for everything else.
-- **Palette:** bottle green (#1f4a3a), espresso (#2a1c14), crema (#d19a54), marble (#fbfbf9) and patio sage (#e5ece4).
-- **The bold element:** the engraved map of Italy, with each place-named menu item pinned where it's from. Hatching repeats only in the seal and the year numerals. Keep it that way.
+- **Palette** (from the Strategic Platform Blueprint): olive (#283e31), crema (#f3ecdc), terracotta (#843e32), brass (#b69b69) and espresso (#302622), on a linen tint (#fbf7ef).
+- **The bold element:** the brass-engraved map of Italy, with each place-named menu item pinned where it's from. Hatching repeats only in the seal and the year numerals. Keep it that way.
 
 ## Images
 

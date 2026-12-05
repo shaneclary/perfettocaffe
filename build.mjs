@@ -12,7 +12,7 @@ import story from './src/pages/story.mjs';
 import visit from './src/pages/visit.mjs';
 import events from './src/pages/events.mjs';
 import faq, { faqs } from './src/pages/faq.mjs';
-import { guidesIndex, italianCoffee, groverMorning } from './src/pages/guides.mjs';
+import { journalIndex, italianCoffee, panini, highway101, groverMorning } from './src/pages/journal.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
@@ -43,7 +43,7 @@ const write = async (path, content) => {
 };
 
 // ---- Pages ---------------------------------------------------------------
-const pages = [home, menuPage, story, visit, events, faq, guidesIndex, italianCoffee, groverMorning].map((fn) => fn(ctx));
+const pages = [home, menuPage, story, visit, events, faq, journalIndex, italianCoffee, panini, highway101, groverMorning].map((fn) => fn(ctx));
 for (const page of pages) {
   if (page.title.length > 70) console.warn(`! title over 70 chars (${page.title.length}): ${page.path}`);
   if (page.description.length > 165) console.warn(`! description over 165 chars (${page.description.length}): ${page.path}`);
@@ -105,11 +105,13 @@ await write(
 
 > ${site.description}
 
+${site.positioning}
+
 ## Key facts
 - Address: ${fullAddress(site.address)} (${site.landmark})
 - Phone: ${site.phoneDisplay}
 - Hours: ${site.hoursSummary}${site.closures.length ? ` Special closures: ${site.closures.map((c) => `${c.date} (${c.note})`).join('; ')}.` : ''}
-- Order ahead for pickup: ${site.url}/order/ (online orders until ${fmtTime(site.orderCutoff)})
+- Order ahead for pickup: ${site.url}/order/ (online orders until ${fmtTime(site.orderCutoff)})${site.links.showDelivery ? `\n- Delivery: DoorDash (${site.links.orderDelivery})` : ''}
 - Owners: ${site.owners} (since January 2023). Founded in ${site.founded} by ${site.founders}, a couple from Milan, as "8575 Perfetto Caffe".
 - Two espressos: an Italian espresso for Italian drinks (espresso, macchiato, cappuccino) and a local espresso for lattes, mochas and other café drinks.
 - Covered, enclosed patio; dogs welcome on the patio; toys and books for kids; art shows by local artists.
@@ -135,8 +137,8 @@ await write(
       short_name: 'Perfetto',
       start_url: '/',
       display: 'browser',
-      background_color: '#fbfbf9',
-      theme_color: '#1f4a3a',
+      background_color: '#fbf7ef',
+      theme_color: '#283e31',
       icons: [
         { src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' },

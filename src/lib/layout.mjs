@@ -114,7 +114,7 @@ export function layout(site, page, assets) {
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${esc(url)}">
 ${page.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<meta name="theme-color" content="#1f4a3a">
+<meta name="theme-color" content="#283e31">
 <meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
@@ -163,6 +163,7 @@ ${page.body}
   <div class="wrap footer-grid">
     <div class="footer-cafe">
       <p class="footer-name">${esc(site.name)}</p>
+      <p class="footer-tag">${esc(site.promise)}</p>
       <address>
         <a href="${esc(site.links.directions)}" rel="noopener">${esc(site.address.street)}<br>${esc(site.address.city)}, ${esc(site.address.region)} ${esc(site.address.postal)}</a><br>
         <a href="${telHref(site)}">${esc(site.phoneDisplay)}</a>
@@ -175,7 +176,7 @@ ${page.body}
         <li><a href="/our-story/">Our story</a></li>
         <li><a href="/visit/">Hours and directions</a></li>
         <li><a href="/events/">Art and events</a></li>
-        <li><a href="/guides/">Coffee guides</a></li>
+        <li><a href="/journal/">Journal</a></li>
         <li><a href="/faq/">Questions</a></li>
       </ul>
     </nav>
@@ -196,6 +197,7 @@ ${page.body}
 </footer>
 ${hoursData(site)}
 <script src="/assets/js/site.js?v=${assets.jsHash}" defer></script>
+${site.vercelAnalytics ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}
 </body>
 </html>
 `;
