@@ -42,7 +42,7 @@ export default function menuPage(ctx) {
       ${s.intro || unpriced(s) ? html`<p class="menu-section-intro">${esc([s.intro, unpriced(s) ? 'Prices for these are on our pickup menu.' : ''].filter(Boolean).join(' '))}</p>` : ''}
       <ul class="menu-items" role="list">
         ${s.items.map(
-          (it) => html`<li class="menu-item" id="item-${it.id}">
+          (it) => html`<li class="menu-item" id="item-${it.id}" data-tags="${(it.tags || []).join(' ')}">
             <p class="menu-line"><span class="menu-name">${esc(it.name)}${(it.tags || []).map(
               (t) => html` <abbr class="menu-tag" title="${TAG_LABEL[t]}">${TAG_MARK[t]}</abbr>`,
             )}</span>${it.price ? html`<span class="menu-leader" aria-hidden="true"></span><span class="price">${money(it.price)}</span>` : ''}</p>
@@ -93,6 +93,16 @@ export default function menuPage(ctx) {
 </header>
 <div class="menu-body wrap">
   ${sectionNav}
+  <div class="menu-controls" data-menu-controls hidden>
+    <label for="menu-search">Find a drink, dish or ingredient</label>
+    <input id="menu-search" type="search" placeholder="Try cappuccino or avocado" autocomplete="off">
+    <div class="menu-filter-row">
+      <label><input type="checkbox" id="menu-vegetarian"> Vegetarian-marked items</label>
+      <button class="btn btn-secondary btn-small" type="button" data-menu-clear>Clear filters</button>
+    </div>
+    <p class="menu-filter-note">Dietary labels are menu guides, not allergen or cross-contact guarantees. Ask the café about your needs.</p>
+    <p class="menu-results" role="status" data-menu-results></p>
+  </div>
   <div class="menu-columns">${sections}</div>
   ${extras}
 </div>

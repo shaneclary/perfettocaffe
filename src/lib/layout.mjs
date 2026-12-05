@@ -110,6 +110,7 @@ export function layout(site, page, assets) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${esc(url)}">
@@ -192,9 +193,14 @@ ${page.body}
   </div>
   <div class="wrap footer-fine">
     <p>© ${new Date().getFullYear()} ${esc(site.legalName)}. Formerly 8575 Perfetto Caffe.</p>
-    <p>Headings are set in Bodoni Moda, a revival of the type Giambattista Bodoni cut in Parma, the same town behind our Crudo Sando.</p>
+    <p>Display type is Bodoni Moda, a revival of the type Giambattista Bodoni cut in Parma, the same town behind our Crudo Sando.</p>
   </div>
 </footer>
+<nav class="mobile-actions" aria-label="Quick actions">
+  <a href="/menu/">Menu</a>
+  <a class="order-action" href="/order/">Order pickup</a>
+  <a href="/visit/">Visit</a>
+</nav>
 ${hoursData(site)}
 <script src="/assets/js/site.js?v=${assets.jsHash}" defer></script>
 ${site.vercelAnalytics ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}

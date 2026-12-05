@@ -4,66 +4,26 @@
   doc.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- Open / closed status, in Pacific time ----------------------------
+  /* @inject logic.js */
+
+
+  // ---- Live café hours: Pacific calendar dates, refresh on visibility ----
   const dataEl = document.getElementById('hours-data');
   if (dataEl) {
-    try {
-      const { tz, hours, closures } = JSON.parse(dataEl.textContent);
-      const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-      const byDay = Object.fromEntries(hours.map((h) => [h.day, h]));
-      const closed = new Set((closures || []).map((c) => c.date));
-      const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-      const fmt = (t) => {
-        const [h, m] = t.split(':').map(Number);
-        const h12 = h % 12 === 0 ? 12 : h % 12;
-        return `${h12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 ? 'PM' : 'AM'}`;
-      };
-
-      // Wall-clock date/time in the shop's time zone, `offsetDays` from now.
-      const zoned = (offsetDays = 0) => {
-        const d = new Date(Date.now() + offsetDays * 864e5);
-        const parts = Object.fromEntries(
-          new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-            .formatToParts(d)
-            .map((p) => [p.type, p.value]),
-        );
-        return { day: parts.weekday, iso: `${parts.year}-${parts.month}-${parts.day}`, min: Number(parts.hour) * 60 + Number(parts.minute) };
-      };
-      const isOpenDay = (z) => byDay[z.day] && !byDay[z.day].closed && !closed.has(z.iso);
-
-      const now = zoned(0);
-      let state = 'closed';
-      let text;
-      const today = byDay[now.day];
-      if (isOpenDay(now) && now.min >= toMin(today.opens) && now.min < toMin(today.closes)) {
-        state = 'open';
-        text = `Open now until ${fmt(today.closes)}`;
-      } else if (isOpenDay(now) && now.min < toMin(today.opens)) {
-        text = `Closed now. Opens today at ${fmt(today.opens)}`;
-      } else {
-        for (let i = 1; i <= 21; i++) {
-          const z = zoned(i);
-          if (isOpenDay(z)) {
-            text = `Closed now. Opens ${i === 1 ? 'tomorrow' : z.day} at ${fmt(byDay[z.day].opens)}`;
-            break;
-          }
-        }
-      }
-      if (closed.has(now.iso)) {
-        const note = closures.find((c) => c.date === now.iso)?.note;
-        if (note) text = `${note}. ${text || ''}`.trim();
-      }
-      if (text) {
-        document.querySelectorAll('[data-open-status]').forEach((el) => {
+    const updateHours = () => {
+      try {
+        const {state,text,day} = computeOpenStatus(JSON.parse(dataEl.textContent));
+        document.querySelectorAll('[data-open-status]').forEach(el => {
           el.dataset.state = state;
-          const t = el.querySelector('[data-open-text]');
-          if (t) t.textContent = text;
+          const label = el.querySelector('[data-open-text]');
+          if (label && label.textContent !== text) label.textContent = text;
         });
-      }
-      document.querySelectorAll(`[data-hours-table] tr[data-day="${now.day}"]`).forEach((tr) => tr.classList.add('is-today'));
-    } catch (e) {
-      /* keep the server-rendered hours */
-    }
+        document.querySelectorAll('[data-hours-table] tr[data-day]').forEach(tr => tr.classList.toggle('is-today', tr.dataset.day === day));
+      } catch { /* Keep server-rendered opening hours. */ }
+    };
+    updateHours();
+    setInterval(() => { if (!document.hidden) updateHours(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateHours(); });
   }
 
   // ---- Mobile navigation -----------------------------------------------
@@ -81,6 +41,49 @@
         toggle.focus();
       }
     });
+  }
+
+  // ---- Menu discovery: static content remains fully available without JS ----
+  const controls = document.querySelector('[data-menu-controls]');
+  if (controls) {
+    const search = controls.querySelector('#menu-search');
+    const vegetarian = controls.querySelector('#menu-vegetarian');
+    const results = controls.querySelector('[data-menu-results]');
+    const sections = [...document.querySelectorAll('.menu-section')];
+    const filter = () => {
+      let count=0;
+      sections.forEach(section => {
+        let visible=0;
+        section.querySelectorAll('.menu-item').forEach(item => {
+          const match=matchesMenuItem({text:item.textContent+' '+section.querySelector('h2').textContent,tags:(item.dataset.tags||'').split(' ')},search.value,vegetarian.checked);
+          item.hidden=!match;
+          if(match) visible++;
+        });
+        section.hidden=!visible;
+        count+=visible;
+      });
+      results.textContent=count?`${count} matching menu ${count===1?'item':'items'}.`:'No matching items. Try another search or clear the filters.';
+    };
+    const clear=()=>{search.value=''; vegetarian.checked=false; filter();};
+    search.addEventListener('input',filter);
+    vegetarian.addEventListener('change',filter);
+    controls.querySelector('[data-menu-clear]').addEventListener('click',()=>{clear();search.focus();});
+    // Reset before anchor navigation, so the target is never hidden by filters.
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[href]'); if(!a)return;
+      const url=new URL(a.href,location.href);
+      if(url.origin!==location.origin || url.pathname!==location.pathname || !url.hash)return;
+      if(a.closest('.menu-nav,.menu-map')) clear();
+    });
+    window.addEventListener('hashchange',()=>{
+      let id; try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target=document.getElementById(id);
+      if(target?.closest('[hidden]')) {clear(); target.scrollIntoView();}
+    });
+    window.addEventListener('beforeprint',()=>{sections.forEach(s=>{s.hidden=false;s.querySelectorAll('.menu-item').forEach(i=>i.hidden=false);});});
+    window.addEventListener('afterprint',filter);
+    controls.hidden=false;
+    filter();
   }
 
   // ---- Menu map: pins and list highlight each other ---------------------

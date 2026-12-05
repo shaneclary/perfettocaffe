@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node build.mjs && node scripts/serve.mjs",
-    "check": "node build.mjs && node scripts/check.mjs"
+    "check": "node build.mjs && node scripts/check.mjs && node --test scripts/test-logic.mjs",
+    "test": "node --test scripts/test-logic.mjs"
   },
   "engines": {
     "node": ">=20"

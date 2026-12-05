@@ -12,12 +12,41 @@
       "name": "Italian coffee",
       "intro": "Made with our Italian espresso, served the way it's done at a bar in Milan.",
       "items": [
-        { "id": "espresso", "name": "Espresso", "price": 3.75, "place": "milano" },
-        { "id": "espresso-doppio", "name": "Espresso doppio", "price": 4.75, "place": "milano" },
-        { "id": "macchiato-singolo", "name": "Macchiato singolo", "price": 4.25, "place": "milano" },
-        { "id": "macchiato-doppio", "name": "Macchiato doppio", "price": 5.0, "place": "milano" },
-        { "id": "cappuccino", "name": "Cappuccino", "price": null, "place": "milano" },
-        { "id": "italo-americano", "name": "Italo-Americano", "price": null }
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "price": 3.75,
+          "place": "milano"
+        },
+        {
+          "id": "espresso-doppio",
+          "name": "Espresso doppio",
+          "price": 4.75,
+          "place": "milano"
+        },
+        {
+          "id": "macchiato-singolo",
+          "name": "Macchiato singolo",
+          "price": 4.25,
+          "place": "milano"
+        },
+        {
+          "id": "macchiato-doppio",
+          "name": "Macchiato doppio",
+          "price": 5.0,
+          "place": "milano"
+        },
+        {
+          "id": "cappuccino",
+          "name": "Cappuccino",
+          "price": null,
+          "place": "milano"
+        },
+        {
+          "id": "italo-americano",
+          "name": "Italo-Americano",
+          "price": null
+        }
       ]
     },
     {
@@ -25,11 +54,40 @@
       "name": "Signature drinks",
       "intro": "Each one is named for a corner of Italy.",
       "items": [
-        { "id": "dolomiti", "name": "Dolomiti", "desc": "Hazelnut, heavy cream, iced coffee, caramel drizzle", "price": null, "place": "dolomiti" },
-        { "id": "milano-mocha", "name": "Milano Mocha", "desc": "Bittersweet chocolate", "price": null, "place": "milano" },
-        { "id": "moonlight", "name": "Moonlight", "desc": "Amaretto, heavy cream, iced coffee", "price": null },
-        { "id": "sicily-mocha", "name": "Sicily Mocha", "desc": "Dark chocolate and pistachio", "price": null, "place": "sicilia" },
-        { "id": "torroncino", "name": "Torroncino", "desc": "Pistachio, honey, almond", "price": null, "place": "cremona" }
+        {
+          "id": "dolomiti",
+          "name": "Dolomiti",
+          "desc": "Hazelnut, heavy cream, iced coffee, caramel drizzle",
+          "price": null,
+          "place": "dolomiti"
+        },
+        {
+          "id": "milano-mocha",
+          "name": "Milano Mocha",
+          "desc": "Bittersweet chocolate",
+          "price": null,
+          "place": "milano"
+        },
+        {
+          "id": "moonlight",
+          "name": "Moonlight",
+          "desc": "Amaretto, heavy cream, iced coffee",
+          "price": null
+        },
+        {
+          "id": "sicily-mocha",
+          "name": "Sicily Mocha",
+          "desc": "Dark chocolate and pistachio",
+          "price": null,
+          "place": "sicilia"
+        },
+        {
+          "id": "torroncino",
+          "name": "Torroncino",
+          "desc": "Pistachio, honey, almond",
+          "price": null,
+          "place": "cremona"
+        }
       ]
     },
     {
@@ -37,72 +95,244 @@
       "name": "Local coffee",
       "intro": "Made with our local espresso, for lattes, mochas and the rest of the café classics.",
       "items": [
-        { "id": "local-espresso", "name": "Local espresso", "price": null },
-        { "id": "americano", "name": "Americano", "price": null },
-        { "id": "latte", "name": "Latte", "price": null },
-        { "id": "cafe-au-lait", "name": "Café au lait", "price": null },
-        { "id": "caramel-macchiato", "name": "Caramel macchiato", "price": null },
-        { "id": "mocha", "name": "Mocha", "price": null },
-        { "id": "white-mocha", "name": "White mocha", "price": null },
-        { "id": "charcoal-mocha", "name": "Charcoal mocha", "price": null },
-        { "id": "red-eye", "name": "Red eye", "price": null },
-        { "id": "chai-latte", "name": "Chai latte", "price": null },
-        { "id": "drip-coffee", "name": "Drip coffee", "price": null },
-        { "id": "drip-refill", "name": "Drip coffee refill", "price": 1.04 },
-        { "id": "decaf-espresso", "name": "Decaf local espresso", "price": null },
-        { "id": "decaf-drip", "name": "Decaf drip coffee", "price": null },
-        { "id": "hot-chocolate", "name": "Hot chocolate", "price": null },
-        { "id": "mexican-hot-chocolate", "name": "Mexican hot chocolate", "price": null },
-        { "id": "steamer", "name": "Steamer", "price": null },
-        { "id": "hot-tea", "name": "Hot tea", "price": null }
+        {
+          "id": "local-espresso",
+          "name": "Local espresso",
+          "price": null
+        },
+        {
+          "id": "americano",
+          "name": "Americano",
+          "price": null
+        },
+        {
+          "id": "latte",
+          "name": "Latte",
+          "price": null
+        },
+        {
+          "id": "cafe-au-lait",
+          "name": "Café au lait",
+          "price": null
+        },
+        {
+          "id": "caramel-macchiato",
+          "name": "Caramel macchiato",
+          "price": null
+        },
+        {
+          "id": "mocha",
+          "name": "Mocha",
+          "price": null
+        },
+        {
+          "id": "white-mocha",
+          "name": "White mocha",
+          "price": null
+        },
+        {
+          "id": "charcoal-mocha",
+          "name": "Charcoal mocha",
+          "price": null
+        },
+        {
+          "id": "red-eye",
+          "name": "Red eye",
+          "price": null
+        },
+        {
+          "id": "chai-latte",
+          "name": "Chai latte",
+          "price": null
+        },
+        {
+          "id": "drip-coffee",
+          "name": "Drip coffee",
+          "price": null
+        },
+        {
+          "id": "drip-refill",
+          "name": "Drip coffee refill",
+          "price": 1.04
+        },
+        {
+          "id": "decaf-espresso",
+          "name": "Decaf local espresso",
+          "price": null
+        },
+        {
+          "id": "decaf-drip",
+          "name": "Decaf drip coffee",
+          "price": null
+        },
+        {
+          "id": "hot-chocolate",
+          "name": "Hot chocolate",
+          "price": null
+        },
+        {
+          "id": "mexican-hot-chocolate",
+          "name": "Mexican hot chocolate",
+          "price": null
+        },
+        {
+          "id": "steamer",
+          "name": "Steamer",
+          "price": null
+        },
+        {
+          "id": "hot-tea",
+          "name": "Hot tea",
+          "price": null
+        }
       ]
     },
     {
       "id": "iced",
       "name": "Iced",
       "items": [
-        { "id": "iced-shakerato", "name": "Iced shakerato", "price": 7.5 },
-        { "id": "iced-latte", "name": "Iced latte", "price": null },
-        { "id": "iced-cappuccino", "name": "Iced cappuccino", "price": null },
-        { "id": "iced-americano", "name": "Iced americano", "price": null },
-        { "id": "iced-caramel-macchiato", "name": "Iced caramel macchiato", "price": null },
-        { "id": "iced-mocha", "name": "Iced mocha", "price": null },
-        { "id": "iced-white-mocha", "name": "Iced white mocha", "price": null },
-        { "id": "iced-red-eye", "name": "Iced red eye", "price": null },
-        { "id": "iced-chai", "name": "Iced chai", "price": null },
-        { "id": "iced-coffee", "name": "Iced coffee", "price": null },
-        { "id": "iced-tea", "name": "Iced tea", "price": null },
-        { "id": "italian-soda", "name": "Italian soda", "price": null }
+        {
+          "id": "iced-shakerato",
+          "name": "Iced shakerato",
+          "price": 7.5
+        },
+        {
+          "id": "iced-latte",
+          "name": "Iced latte",
+          "price": null
+        },
+        {
+          "id": "iced-cappuccino",
+          "name": "Iced cappuccino",
+          "price": null
+        },
+        {
+          "id": "iced-americano",
+          "name": "Iced americano",
+          "price": null
+        },
+        {
+          "id": "iced-caramel-macchiato",
+          "name": "Iced caramel macchiato",
+          "price": null
+        },
+        {
+          "id": "iced-mocha",
+          "name": "Iced mocha",
+          "price": null
+        },
+        {
+          "id": "iced-white-mocha",
+          "name": "Iced white mocha",
+          "price": null
+        },
+        {
+          "id": "iced-red-eye",
+          "name": "Iced red eye",
+          "price": null
+        },
+        {
+          "id": "iced-chai",
+          "name": "Iced chai",
+          "price": null
+        },
+        {
+          "id": "iced-coffee",
+          "name": "Iced coffee",
+          "price": null
+        },
+        {
+          "id": "iced-tea",
+          "name": "Iced tea",
+          "price": null
+        },
+        {
+          "id": "italian-soda",
+          "name": "Italian soda",
+          "price": null
+        }
       ]
     },
     {
       "id": "blended",
       "name": "Blended",
       "items": [
-        { "id": "blended-mocha", "name": "Mocha", "price": null },
-        { "id": "blended-white-mocha", "name": "White mocha", "price": null },
-        { "id": "blended-charcoal-mocha", "name": "Charcoal mocha", "price": null },
-        { "id": "blended-chai", "name": "Chai latte", "price": null },
-        { "id": "blended-vanilla-bean", "name": "Vanilla bean", "desc": "Caffeine free", "price": null }
+        {
+          "id": "blended-mocha",
+          "name": "Mocha",
+          "price": null
+        },
+        {
+          "id": "blended-white-mocha",
+          "name": "White mocha",
+          "price": null
+        },
+        {
+          "id": "blended-charcoal-mocha",
+          "name": "Charcoal mocha",
+          "price": null
+        },
+        {
+          "id": "blended-chai",
+          "name": "Chai latte",
+          "price": null
+        },
+        {
+          "id": "blended-vanilla-bean",
+          "name": "Vanilla bean",
+          "desc": "Caffeine free",
+          "price": null
+        }
       ]
     },
     {
       "id": "matcha-ryze",
       "name": "Matcha and Ryze",
       "items": [
-        { "id": "matcha", "name": "Matcha", "price": null },
-        { "id": "ryze", "name": "Ryze mushroom coffee", "price": null }
+        {
+          "id": "matcha",
+          "name": "Matcha",
+          "price": null
+        },
+        {
+          "id": "ryze",
+          "name": "Ryze mushroom coffee",
+          "price": null
+        }
       ]
     },
     {
       "id": "smoothies",
       "name": "Smoothies and juice",
       "items": [
-        { "id": "tropical-smoothie", "name": "Tropical smoothie", "desc": "Mango, coconut, strawberry, banana", "price": 9.0 },
-        { "id": "summer-smoothie", "name": "Summer smoothie", "desc": "Strawberry, passion fruit, coconut, banana", "price": 9.0 },
-        { "id": "protein-smoothie", "name": "Protein smoothie", "desc": "Cocoa, banana, protein, coconut", "price": 9.0 },
-        { "id": "oj", "name": "Orange juice", "price": null },
-        { "id": "lemonade", "name": "Lemonade", "price": null }
+        {
+          "id": "tropical-smoothie",
+          "name": "Tropical smoothie",
+          "desc": "Mango, coconut, strawberry, banana",
+          "price": 9.0
+        },
+        {
+          "id": "summer-smoothie",
+          "name": "Summer smoothie",
+          "desc": "Strawberry, passion fruit, coconut, banana",
+          "price": 9.0
+        },
+        {
+          "id": "protein-smoothie",
+          "name": "Protein smoothie",
+          "desc": "Cocoa, banana, protein, coconut",
+          "price": 9.0
+        },
+        {
+          "id": "oj",
+          "name": "Orange juice",
+          "price": null
+        },
+        {
+          "id": "lemonade",
+          "name": "Lemonade",
+          "price": null
+        }
       ]
     },
     {
@@ -110,9 +340,27 @@
       "name": "Breakfast panini",
       "intro": "Pressed on sourdough.",
       "items": [
-        { "id": "surfers-panini", "name": "Surfer's Panini", "desc": "Two-egg omelette, ham, cheddar, sun-dried tomatoes", "price": 13.95 },
-        { "id": "classic-panini", "name": "Classic Panini", "desc": "Two-egg omelette, bacon, cheddar", "price": 13.95 },
-        { "id": "veggie-panini", "name": "Veggie Panini", "desc": "Two-egg omelette, roasted red peppers, cheddar", "price": 13.95, "tags": ["v"] }
+        {
+          "id": "surfers-panini",
+          "name": "Surfer's Panini",
+          "desc": "Two-egg omelette, ham, cheddar, sun-dried tomatoes",
+          "price": 13.95
+        },
+        {
+          "id": "classic-panini",
+          "name": "Classic Panini",
+          "desc": "Two-egg omelette, bacon, cheddar",
+          "price": 13.95
+        },
+        {
+          "id": "veggie-panini",
+          "name": "Veggie Panini",
+          "desc": "Two-egg omelette, roasted red peppers, cheddar",
+          "price": 13.95,
+          "tags": [
+            "v"
+          ]
+        }
       ]
     },
     {
@@ -120,9 +368,27 @@
       "name": "Breakfast sandos",
       "intro": "On a toasted French roll.",
       "items": [
-        { "id": "premium-sando", "name": "Premium Sando", "desc": "Eggs, sun-dried tomatoes, provolone, arugula, tomato", "price": 12.45, "tags": ["v"] },
-        { "id": "italian-sando", "name": "Italian Sando", "desc": "Eggs, salame, mozzarella, roasted red peppers, spinach", "price": 12.45 },
-        { "id": "deluxe-sando", "name": "Deluxe Sando", "desc": "Eggs, bacon, guacamole, cheddar, arugula", "price": 13.95 }
+        {
+          "id": "premium-sando",
+          "name": "Premium Sando",
+          "desc": "Eggs, sun-dried tomatoes, provolone, arugula, tomato",
+          "price": 12.45,
+          "tags": [
+            "v"
+          ]
+        },
+        {
+          "id": "italian-sando",
+          "name": "Italian Sando",
+          "desc": "Eggs, salame, mozzarella, roasted red peppers, spinach",
+          "price": 12.45
+        },
+        {
+          "id": "deluxe-sando",
+          "name": "Deluxe Sando",
+          "desc": "Eggs, bacon, guacamole, cheddar, arugula",
+          "price": 13.95
+        }
       ]
     },
     {
@@ -130,10 +396,37 @@
       "name": "Panini",
       "intro": "Pressed on sourdough.",
       "items": [
-        { "id": "positano-panini", "name": "Positano Panini", "desc": "Ham, cheddar, arugula, sun-dried tomatoes", "price": 13.95, "place": "amalfi" },
-        { "id": "tuscany-panini", "name": "Tuscany Panini", "desc": "Salame, provolone, sun-dried tomatoes, spinach", "price": 13.45, "place": "toscana" },
-        { "id": "cinque-terre-panini", "name": "Cinque Terre Panini", "desc": "Prosciutto, bacon, provolone, arugula, sun-dried tomatoes, mayo", "price": 14.25, "place": "cinque-terre" },
-        { "id": "roma-panini", "name": "Roma Panini", "desc": "Grilled pecorino romano, grana, provolone, mozzarella, cheddar", "price": 12.95, "tags": ["v"], "place": "roma" }
+        {
+          "id": "positano-panini",
+          "name": "Positano Panini",
+          "desc": "Ham, cheddar, arugula, sun-dried tomatoes",
+          "price": 13.95,
+          "place": "amalfi"
+        },
+        {
+          "id": "tuscany-panini",
+          "name": "Tuscany Panini",
+          "desc": "Salame, provolone, sun-dried tomatoes, spinach",
+          "price": 13.45,
+          "place": "toscana"
+        },
+        {
+          "id": "cinque-terre-panini",
+          "name": "Cinque Terre Panini",
+          "desc": "Prosciutto, bacon, provolone, arugula, sun-dried tomatoes, mayo",
+          "price": 14.25,
+          "place": "cinque-terre"
+        },
+        {
+          "id": "roma-panini",
+          "name": "Roma Panini",
+          "desc": "Grilled pecorino romano, grana, provolone, mozzarella, cheddar",
+          "price": 12.95,
+          "tags": [
+            "v"
+          ],
+          "place": "roma"
+        }
       ]
     },
     {
@@ -141,89 +434,404 @@
       "name": "Sandos",
       "intro": "On a toasted French roll.",
       "items": [
-        { "id": "crudo-sando", "name": "Crudo Sando", "desc": "Prosciutto, fresh mozzarella, arugula, Italian balsamic dressing", "price": 12.95, "place": "parma" },
-        { "id": "amalfi-sando", "name": "Amalfi Sando", "desc": "Bacon, guacamole, arugula, tomato, mayo", "price": 13.95, "place": "amalfi" },
-        { "id": "venezia-sando", "name": "Venezia Sando", "desc": "Salame, ham, mozzarella, spinach, tomato, spicy mayo", "price": 14.0, "place": "venezia" },
-        { "id": "mozzarella-sando", "name": "Mozzarella Sando", "desc": "Fresh mozzarella, tomato, basil pesto", "price": 12.95, "tags": ["v"] }
+        {
+          "id": "crudo-sando",
+          "name": "Crudo Sando",
+          "desc": "Prosciutto, fresh mozzarella, arugula, Italian balsamic dressing",
+          "price": 12.95,
+          "place": "parma"
+        },
+        {
+          "id": "amalfi-sando",
+          "name": "Amalfi Sando",
+          "desc": "Bacon, guacamole, arugula, tomato, mayo",
+          "price": 13.95,
+          "place": "amalfi"
+        },
+        {
+          "id": "venezia-sando",
+          "name": "Venezia Sando",
+          "desc": "Salame, ham, mozzarella, spinach, tomato, spicy mayo",
+          "price": 14.0,
+          "place": "venezia"
+        },
+        {
+          "id": "mozzarella-sando",
+          "name": "Mozzarella Sando",
+          "desc": "Fresh mozzarella, tomato, basil pesto",
+          "price": 12.95,
+          "tags": [
+            "v"
+          ]
+        }
       ]
     },
     {
       "id": "salads-soup",
       "name": "Salads and soup",
       "items": [
-        { "id": "siena-salad", "name": "Siena Salad", "price": 13.65, "place": "toscana" },
-        { "id": "caprese-salad", "name": "Caprese Salad", "price": 13.45, "place": "capri" },
-        { "id": "mediterranean-salad", "name": "Mediterranean Salad", "price": 13.75, "place": "mediterraneo" },
-        { "id": "sicilian-salad", "name": "Sicilian Salad", "price": 14.45, "place": "sicilia" },
-        { "id": "lake-como-salad", "name": "Lake Como Salad", "price": 14.45, "place": "como" },
-        { "id": "minestrone", "name": "Minestrone with garlic toast", "price": 8.95 },
-        { "id": "soup-salad", "name": "Soup and salad", "price": 8.95 }
+        {
+          "id": "siena-salad",
+          "name": "Siena Salad",
+          "price": 13.65,
+          "place": "toscana"
+        },
+        {
+          "id": "caprese-salad",
+          "name": "Caprese Salad",
+          "price": 13.45,
+          "place": "capri"
+        },
+        {
+          "id": "mediterranean-salad",
+          "name": "Mediterranean Salad",
+          "price": 13.75,
+          "place": "mediterraneo"
+        },
+        {
+          "id": "sicilian-salad",
+          "name": "Sicilian Salad",
+          "price": 14.45,
+          "place": "sicilia"
+        },
+        {
+          "id": "lake-como-salad",
+          "name": "Lake Como Salad",
+          "price": 14.45,
+          "place": "como"
+        },
+        {
+          "id": "minestrone",
+          "name": "Minestrone with garlic toast",
+          "price": 8.95
+        },
+        {
+          "id": "soup-salad",
+          "name": "Soup and salad",
+          "price": 8.95
+        }
       ]
     },
     {
       "id": "bakery",
       "name": "Bakery and toast",
       "items": [
-        { "id": "avocado-toast", "name": "Avocado toast", "desc": "Avocado, feta, arugula, everything bagel seasoning, balsamic drizzle", "price": 6.25, "tags": ["v"] },
-        { "id": "butter-croissant", "name": "Butter croissant", "price": 3.5 },
-        { "id": "chocolate-croissant", "name": "Chocolate croissant", "price": 5.0 },
-        { "id": "almond-croissant", "name": "Almond croissant", "price": 5.0 },
-        { "id": "ham-cheese-croissant", "name": "Ham and cheese croissant", "price": 6.5 },
-        { "id": "feta-spinach-croissant", "name": "Feta and spinach croissant", "price": 6.5, "tags": ["v"] },
-        { "id": "morning-bun", "name": "Morning bun", "price": 4.75 },
-        { "id": "scone", "name": "Scone", "price": 4.0 },
-        { "id": "blueberry-muffin", "name": "Blueberry muffin", "price": 3.75 },
-        { "id": "orange-muffin", "name": "Orange muffin", "price": 3.75 },
-        { "id": "bread-pudding", "name": "Bread pudding", "price": 4.25 },
-        { "id": "mini-apple-pie", "name": "Mini apple pie", "price": 4.5 },
-        { "id": "brownie", "name": "Brownie", "price": 5.0 },
-        { "id": "chocolate-chip-shooters", "name": "Chocolate chip shooters", "price": 4.0 },
-        { "id": "pb-cookie", "name": "Peanut butter cookie", "desc": "Gluten-free and dairy-free", "price": 3.0, "tags": ["gfdf"] }
+        {
+          "id": "avocado-toast",
+          "name": "Avocado toast",
+          "desc": "Avocado, feta, arugula, everything bagel seasoning, balsamic drizzle",
+          "price": 6.25,
+          "tags": [
+            "v"
+          ]
+        },
+        {
+          "id": "butter-croissant",
+          "name": "Butter croissant",
+          "price": 3.5
+        },
+        {
+          "id": "chocolate-croissant",
+          "name": "Chocolate croissant",
+          "price": 5.0
+        },
+        {
+          "id": "almond-croissant",
+          "name": "Almond croissant",
+          "price": 5.0
+        },
+        {
+          "id": "ham-cheese-croissant",
+          "name": "Ham and cheese croissant",
+          "price": 6.5
+        },
+        {
+          "id": "feta-spinach-croissant",
+          "name": "Feta and spinach croissant",
+          "price": 6.5,
+          "tags": [
+            "v"
+          ]
+        },
+        {
+          "id": "morning-bun",
+          "name": "Morning bun",
+          "price": 4.75
+        },
+        {
+          "id": "scone",
+          "name": "Scone",
+          "price": 4.0
+        },
+        {
+          "id": "blueberry-muffin",
+          "name": "Blueberry muffin",
+          "price": 3.75
+        },
+        {
+          "id": "orange-muffin",
+          "name": "Orange muffin",
+          "price": 3.75
+        },
+        {
+          "id": "bread-pudding",
+          "name": "Bread pudding",
+          "price": 4.25
+        },
+        {
+          "id": "mini-apple-pie",
+          "name": "Mini apple pie",
+          "price": 4.5
+        },
+        {
+          "id": "brownie",
+          "name": "Brownie",
+          "price": 5.0
+        },
+        {
+          "id": "chocolate-chip-shooters",
+          "name": "Chocolate chip shooters",
+          "price": 4.0
+        },
+        {
+          "id": "pb-cookie",
+          "name": "Peanut butter cookie",
+          "desc": "Gluten-free and dairy-free",
+          "price": 3.0,
+          "tags": [
+            "gfdf"
+          ]
+        }
       ]
     },
     {
       "id": "entree",
       "name": "Dinner entrée",
       "items": [
-        { "id": "spinach-manicotti", "name": "Spinach manicotti", "price": 14.95 }
+        {
+          "id": "spinach-manicotti",
+          "name": "Spinach manicotti",
+          "price": 14.95
+        }
       ]
     },
     {
       "id": "cold-drinks",
       "name": "Bottles and milk",
       "items": [
-        { "id": "san-pellegrino-soda", "name": "San Pellegrino soda", "price": 3.64 },
-        { "id": "san-pellegrino-water", "name": "San Pellegrino water", "price": 3.12 },
-        { "id": "chocolate-milk", "name": "Chocolate milk", "price": 3.12 },
-        { "id": "apple-juice", "name": "Apple juice", "price": 3.12 },
-        { "id": "oj-bottle", "name": "OJ", "price": 3.12 },
-        { "id": "bottled-water", "name": "Bottled water", "price": 1.56 }
+        {
+          "id": "san-pellegrino-soda",
+          "name": "San Pellegrino soda",
+          "price": 3.64
+        },
+        {
+          "id": "san-pellegrino-water",
+          "name": "San Pellegrino water",
+          "price": 3.12
+        },
+        {
+          "id": "chocolate-milk",
+          "name": "Chocolate milk",
+          "price": 3.12
+        },
+        {
+          "id": "apple-juice",
+          "name": "Apple juice",
+          "price": 3.12
+        },
+        {
+          "id": "oj-bottle",
+          "name": "OJ",
+          "price": 3.12
+        },
+        {
+          "id": "bottled-water",
+          "name": "Bottled water",
+          "price": 1.56
+        }
       ]
     },
     {
       "id": "beans",
       "name": "Whole beans to take home",
       "items": [
-        { "id": "beans-italian", "name": "Italian espresso", "price": null },
-        { "id": "beans-local", "name": "Local espresso", "price": null },
-        { "id": "beans-decaf", "name": "Decaf local espresso", "price": null },
-        { "id": "beans-house", "name": "House coffee", "price": null }
+        {
+          "id": "beans-italian",
+          "name": "Italian espresso",
+          "price": null
+        },
+        {
+          "id": "beans-local",
+          "name": "Local espresso",
+          "price": null
+        },
+        {
+          "id": "beans-decaf",
+          "name": "Decaf local espresso",
+          "price": null
+        },
+        {
+          "id": "beans-house",
+          "name": "House coffee",
+          "price": null
+        }
       ]
     }
   ],
   "addOns": {
     "name": "Add to anything",
     "items": [
-      ["Egg", 1.25], ["Bacon", 1.25], ["Ham", 1.25], ["Prosciutto", 1.25], ["Salami", 1.25], ["Guacamole", 1.25], ["Mozzarella", 1.25],
-      ["Cheddar", 0.75], ["Provolone", 0.75], ["Feta", 0.75], ["Pesto", 0.75], ["Tomato", 0.75], ["Spinach", 0.75], ["Arugula", 0.75],
-      ["Sun-dried tomatoes", 0.75], ["Roasted red peppers", 0.75], ["Gluten-free bread", 1.8]
+      [
+        "Egg",
+        1.25
+      ],
+      [
+        "Bacon",
+        1.25
+      ],
+      [
+        "Ham",
+        1.25
+      ],
+      [
+        "Prosciutto",
+        1.25
+      ],
+      [
+        "Salami",
+        1.25
+      ],
+      [
+        "Guacamole",
+        1.25
+      ],
+      [
+        "Mozzarella",
+        1.25
+      ],
+      [
+        "Cheddar",
+        0.75
+      ],
+      [
+        "Provolone",
+        0.75
+      ],
+      [
+        "Feta",
+        0.75
+      ],
+      [
+        "Pesto",
+        0.75
+      ],
+      [
+        "Tomato",
+        0.75
+      ],
+      [
+        "Spinach",
+        0.75
+      ],
+      [
+        "Arugula",
+        0.75
+      ],
+      [
+        "Sun-dried tomatoes",
+        0.75
+      ],
+      [
+        "Roasted red peppers",
+        0.75
+      ],
+      [
+        "Gluten-free bread",
+        1.8
+      ]
     ]
   },
   "flavors": {
     "syrupPrice": 0.6,
-    "syrups": ["Almond", "Amaretto", "Blood orange", "Caramel", "Caramel brûlée", "Cherry", "Chocolate Milano", "Cinnamon", "Coconut", "Gingerbread", "Green apple", "Hazelnut", "Hibiscus", "Honey", "Irish cream", "Lavender", "Macadamia nut", "Mango", "Passion fruit", "Peach", "Pistachio", "Pumpkin spice", "Raspberry", "Rose", "Salted caramel", "Strawberry", "Strawberry rose", "Toasted marshmallow", "Vanilla", "Violet", "White chocolate"],
-    "sugarFree": ["Caramel", "English toffee", "Hazelnut", "Lavender", "Vanilla"],
+    "syrups": [
+      "Almond",
+      "Amaretto",
+      "Blood orange",
+      "Caramel",
+      "Caramel brûlée",
+      "Cherry",
+      "Chocolate Milano",
+      "Cinnamon",
+      "Coconut",
+      "Gingerbread",
+      "Green apple",
+      "Hazelnut",
+      "Hibiscus",
+      "Honey",
+      "Irish cream",
+      "Lavender",
+      "Macadamia nut",
+      "Mango",
+      "Passion fruit",
+      "Peach",
+      "Pistachio",
+      "Pumpkin spice",
+      "Raspberry",
+      "Rose",
+      "Salted caramel",
+      "Strawberry",
+      "Strawberry rose",
+      "Toasted marshmallow",
+      "Vanilla",
+      "Violet",
+      "White chocolate"
+    ],
+    "sugarFree": [
+      "Caramel",
+      "English toffee",
+      "Hazelnut",
+      "Lavender",
+      "Vanilla"
+    ],
     "powderPrice": 1.25,
-    "powders": ["Chai", "Charcoal", "Mocha", "Sugar-free mocha", "Ryze", "Vanilla bean", "White chocolate"]
+    "powders": [
+      "Chai",
+      "Charcoal",
+      "Mocha",
+      "Sugar-free mocha",
+      "Ryze",
+      "Vanilla bean",
+      "White chocolate"
+    ]
+  },
+  "discover": {
+    "_readme": "Home page 'Find your favorite' cards (id = menu section) and 'A few things to try' (menu item ids). Prices and descriptions come from the items themselves.",
+    "categories": [
+      {
+        "id": "italian-coffee",
+        "name": "Italian coffee",
+        "desc": "Espresso, macchiato and cappuccino, made with our Italian espresso."
+      },
+      {
+        "id": "breakfast-panini",
+        "name": "Breakfast",
+        "desc": "Two-egg omelette panini pressed on sourdough, plus breakfast sandos."
+      },
+      {
+        "id": "panini",
+        "name": "Lunch",
+        "desc": "Panini and sandos named for places in Italy, salads and minestrone."
+      },
+      {
+        "id": "bakery",
+        "name": "Pastries",
+        "desc": "Croissants, scones, muffins, morning buns and avocado toast."
+      }
+    ],
+    "featured": [
+      "cinque-terre-panini",
+      "sicily-mocha",
+      "avocado-toast"
+    ]
   }
 }

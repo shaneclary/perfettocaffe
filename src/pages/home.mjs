@@ -1,9 +1,13 @@
-import { html, esc, openSummary } from '../lib/util.mjs';
+import { html, esc, openSummary, money } from '../lib/util.mjs';
 import { status, address, orderButton, menuMap, visitBlock, reviewNudge, seal } from '../lib/components.mjs';
 import { picture, preloadFor } from '../lib/images.mjs';
 
 export default function home(ctx) {
   const { site, menu, places, map } = ctx;
+  // "Find your favorite" data (src/data/menu.json > discover)
+  const categories = menu.discover.categories;
+  const allItems = menu.sections.flatMap((s) => s.items);
+  const featured = menu.discover.featured.map((id) => allItems.find((i) => i.id === id)).filter(Boolean);
   const heroSizes = '(min-width: 960px) 40vw, 100vw';
   const hero = picture('latte-heart', {
     alt: 'A latte with a heart poured in the foam, on a weathered wooden table in the morning sun',
@@ -41,6 +45,27 @@ export default function home(ctx) {
       ${hero}
       ${seal('hero-seal')}
     </div>
+  </div>
+</section>
+
+<section class="discover" aria-labelledby="discover-heading">
+  <div class="wrap">
+    <h2 id="discover-heading">Find your favorite</h2>
+    <p class="section-lede">A quick espresso, a leisurely breakfast or lunch on the patio.</p>
+    <div class="discover-grid">
+      ${categories.map((c) => html`<a class="discover-card" href="/menu/#${c.id}">
+        <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="discover-link">Explore menu →</span>
+      </a>`)}
+    </div>
+    <h3 class="featured-heading">A few things to try</h3>
+    <div class="featured-grid">
+      ${featured.map((i) => html`<article class="featured-card">
+        <h3><a href="/menu/#item-${i.id}">${esc(i.name)}</a></h3>
+        ${i.desc ? html`<p>${esc(i.desc)}</p>` : ''}
+        ${i.price != null ? html`<p class="price">${money(i.price)}</p>` : ''}
+      </article>`)}
+    </div>
+    <div class="btn-row"><a class="btn btn-secondary" href="/menu/">Explore the full menu</a>${orderButton(site)}</div>
   </div>
 </section>
 

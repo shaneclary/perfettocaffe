@@ -21,7 +21,8 @@ Each value lives in exactly one place. Change the hours once and they update in 
 ```bash
 npm run build     # writes dist/
 npm run preview   # build + serve at http://localhost:4173
-npm run check     # build + verify links, anchors, h1s, titles, alt text, JSON-LD and sitemap
+npm run check     # build + verify links, anchors, h1s, titles, alt text, JSON-LD and sitemap, + unit tests
+npm test          # unit tests for src/assets/js/logic.js (hours across DST and closures, menu search)
 ```
 
 Node 20 or newer. Nothing to install.
@@ -38,8 +39,10 @@ The repo is connected to the Vercel project `perfettocaffe`, and every push to `
   - `CafeOrCoffeeShop` structured data on every page (hours, geo, area served, amenities, order action), plus `Menu`, `FAQPage`, `Article`, `Event` and breadcrumbs where they apply.
   - Canonical URLs, Open Graph images, `sitemap.xml`, `robots.txt`, and `llms.txt` for AI assistants.
   - The old name "8575 Perfetto Caffe" is captured on purpose, so searches for either name land here.
-- **Open/closed status:** worked out in the visitor's browser in Pacific time, and respects one-off `closures`.
-- **Performance:** self-hosted fonts, responsive WebP images with fixed dimensions, a map that loads only on click, and no third-party scripts. Lighthouse scores 100 in all four categories on home, menu and story.
+- **Open/closed status:** worked out in the visitor's browser by Pacific calendar date, safe across daylight-saving changes. It refreshes every 30 seconds while the tab is visible and respects one-off `closures`. The logic is in `src/assets/js/logic.js`, injected into `site.js` at build time and unit-tested.
+- **Menu search and filter:** accent-insensitive search plus a vegetarian filter, with a note that labels aren't allergen guarantees. Without JavaScript the whole menu still shows.
+- **Mobile action bar:** Menu, Order pickup and Visit stay fixed at the bottom on phones.
+- **Performance:** self-hosted fonts, responsive WebP images with fixed dimensions, a map that loads only on click, and no third-party scripts. Lighthouse scores 100 in all four categories, on mobile and desktop.
 
 ## Roadmap
 
@@ -47,7 +50,7 @@ The repo is connected to the Vercel project `perfettocaffe`, and every push to `
 
 ## Design notes
 
-- **Type:** Bodoni Moda for headings, a revival of the type Giambattista Bodoni cut in Parma, matching the hatched 85/75 numerals in the original logo. Archivo for everything else.
+- **Type:** Bodoni Moda for headings and display type, a revival of the type Giambattista Bodoni cut in Parma, matching the hatched 85/75 numerals in the original logo. Archivo for body text, small headings, map labels and the address (from the Experience V2 readability pass).
 - **Palette** (from the Strategic Platform Blueprint): olive (#283e31), crema (#f3ecdc), terracotta (#843e32), brass (#b69b69) and espresso (#302622), on a linen tint (#fbf7ef).
 - **The bold element:** the brass-engraved map of Italy, with each place-named menu item pinned where it's from. Hatching repeats only in the seal and the year numerals. Keep it that way.
 

@@ -33,8 +33,16 @@ await mkdir(out, { recursive: true });
 await cp(join(src, 'assets'), join(out, 'assets'), { recursive: true });
 await cp(join(src, 'static'), out, { recursive: true });
 
-const hash = async (p) => createHash('sha256').update(await readFile(join(src, p))).digest('hex').slice(0, 10);
-const assets = { cssHash: await hash('assets/css/site.css'), jsHash: await hash('assets/js/site.js') };
+// site.js gets the pure helpers from logic.js injected at build time (logic.js is unit-tested on its own).
+const siteJs = (await readFile(join(src, 'assets/js/site.js'), 'utf8')).replace(
+  '/* @inject logic.js */',
+  (await readFile(join(src, 'assets/js/logic.js'), 'utf8')).replace(/^/gm, '  ').trimEnd(),
+);
+await writeFile(join(out, 'assets/js/site.js'), siteJs);
+await rm(join(out, 'assets/js/logic.js'));
+
+const digest = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
+const assets = { cssHash: digest(await readFile(join(src, 'assets/css/site.css'))), jsHash: digest(siteJs) };
 
 const write = async (path, content) => {
   const file = path.endsWith('/') ? join(out, path, 'index.html') : join(out, path);
