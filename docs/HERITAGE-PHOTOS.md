@@ -1,8 +1,8 @@
 # Heritage photographs
 
-Add the two prepared WebP files to `src/assets/img/` using these exact names:
+The owner uploaded the original JPEGs in commit d41b867790c637ab652d5e2da2b1a5daf92ada8d.
 
-- `perfetto-storefront.webp` (1290 × 650): original storefront, cropped above the old title and inside the scrollbar. Homepage Visit teaser (Option B) and Visit page.
-- `perfetto-flowers.webp` (1320 × 708): original floral photograph cropped below the old title. Events masthead only.
+- `src/assets/img/IMG_6582.jpeg`: storefront photo (1320 × 1859), crop x=0 y=220 w=1290 h=650. Homepage Visit teaser (Option B) and Visit page.
+- `src/assets/img/IMG_6585.jpeg`: flowers (1320 × 1653), crop x=0 y=945 w=1320 h=708. Events masthead only.
 
-The templates automatically render these assets at build time when they exist. Until the files are present, the existing page layouts remain intact with no missing images. The latte-heart homepage hero is unchanged. The files must be committed as binary assets, not as Base64 text.
+The responsive CSS crop windows exclude the old overlay text and the storefront scrollbar, preserving the source photographs unchanged. The original latte-heart hero is unchanged. Structural build checks require both images in their intended pages. The source JPEGs are retained as supplied; optimized raster variants and rendered browser verification are separate follow-ups.

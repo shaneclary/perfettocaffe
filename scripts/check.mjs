@@ -37,6 +37,11 @@ for (const [url, page] of Object.entries(pages)) {
   if (page.redirect) continue;
   const h = page.html;
   if (url === '/' || url === '/visit/') {
+    if (!h.includes('src="/assets/img/IMG_6582.jpeg"') || !h.includes('heritage-crop--storefront')) problems.push(`${url}: missing original storefront photo crop`);
+  }
+  if (url === '/events/' && (!h.includes('src="/assets/img/IMG_6585.jpeg"') || !h.includes('heritage-crop--flowers'))) problems.push(`${url}: missing original floral photo crop`);
+
+  if (url === '/' || url === '/visit/') {
     if (!/<iframe\b[^>]*src="https:\/\/www\.google\.com\/maps\?[^>]*loading="lazy"/.test(h)) problems.push(`${url}: missing native lazy Google map`);
     if (!h.includes('View larger map in Google Maps')) problems.push(`${url}: missing persistent map fallback`);
   }
