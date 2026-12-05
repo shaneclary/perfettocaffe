@@ -198,6 +198,7 @@ const priced = (menu, id) => {
   const it = itemById(menu, id);
   return it ? `${it.name}${it.price ? ` (${money(it.price)})` : ''}` : id;
 };
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const addOn = (menu, name) => money(menu.addOns.items.find(([n]) => n === name)?.[1]);
 
 export function panini(ctx) {
@@ -291,7 +292,7 @@ export function highway101(ctx) {
       <li>A breakfast panino pressed on sourdough, like the ${esc(priced(menu, 'classic-panini'))}.</li>
       <li>A sando on a toasted French roll, easy to eat on the road.</li>
       <li>Croissants, scones and muffins from the case for later.</li>
-      <li>An ${esc(priced(menu, 'iced-shakerato'))} for the warm stretch of the drive.</li>
+      <li>An ${esc(lowerFirst(priced(menu, 'iced-shakerato')))} for the warm stretch of the drive.</li>
     </ul>
   </section>
   <section aria-labelledby="dog">
